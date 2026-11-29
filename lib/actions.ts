@@ -34,7 +34,7 @@ export const sendEmail = async (formData: FormData) => {
   }
   if (!sender || typeof sender !== 'string') {
     return {
-      error: 'No message in field'
+      error: 'Please provide your email address'
     }
   }
   try {

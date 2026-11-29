@@ -7,7 +7,7 @@ import { educationData } from '@/lib/data'
 
 const Education = () => {
   return (
-    <section id="education" className="scroll-mt-28 mb-28 sm:mb-40 max-w-[53rem] w-full">
+    <section id="education" className="scroll-mt-28 mb-28 sm:mb-40 max-w-[64rem] w-full">
       <SectionTitle>Education</SectionTitle>
 
       <div className="space-y-12">
@@ -28,9 +28,9 @@ const Education = () => {
               </div>
 
               <div className="flex-grow">
-                <div className="flex flex-col md:flex-row justify-between mb-2">
+                <div className="flex flex-col md:flex-row justify-between gap-x-4 mb-2">
                   <h3 className="text-2xl font-bold font-montserrat dark:text-white">{edu.degree}</h3>
-                  <span className="text-gray-500 dark:text-gray-400 font-medium whitespace-nowrap">{edu.date}</span>
+                  <span className="text-gray-500 dark:text-gray-400 font-medium md:whitespace-nowrap">{edu.date}</span>
                 </div>
                 <h4 className="text-lg text-coral-red font-medium mb-4">{edu.school}</h4>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
@@ -39,8 +39,8 @@ const Education = () => {
 
                 {edu.results.length > 0 && (
                   <div className="bg-white dark:bg-gray-900/50 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
-                    <h5 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">Selected Results</h5>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <h5 className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">Selected results</h5>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
                       {edu.results.map((res, i) => (
                         <div key={i} className="flex flex-col">
                           <span className="text-2xl font-bold text-gray-900 dark:text-white">{res.grade}</span>

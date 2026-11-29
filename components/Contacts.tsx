@@ -8,6 +8,8 @@ import { sendEmail } from '@/lib/actions'
 import SubmitBtn from './Submit'
 import toast from 'react-hot-toast'
 import { BsGithub, BsLinkedin } from 'react-icons/bs'
+import { SiGooglescholar } from 'react-icons/si'
+import { siteConfig } from '@/lib/data'
 
 const Contacts = () => {
     const {ref}=NavViewer('Contact')
@@ -27,18 +29,21 @@ const Contacts = () => {
       <SectionTitle>Let&apos;s build something meaningful.</SectionTitle>
       
       <p className='text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed'>
-        I&apos;m interested in software engineering, AI/ML systems, computer vision, Edge AI research and opportunities where engineering and intelligent systems intersect.
+        I&apos;m open to PhD positions and research collaborations in computer vision, medical AI and efficient or trustworthy AI, as well as applied AI, machine learning and software engineering roles. Email is the fastest way to reach me.
       </p>
 
-      <div className="flex justify-center gap-6 mb-10">
-        <a href="mailto:kudayapaul@gmail.com" className="text-gray-600 hover:text-coral-red dark:text-gray-400 dark:hover:text-coral-red transition underline font-medium">
-          kudayapaul@gmail.com
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 mb-10">
+        <a href={`mailto:${siteConfig.email}`} className="text-gray-600 hover:text-coral-red dark:text-gray-400 dark:hover:text-coral-red transition underline font-medium">
+          {siteConfig.email}
         </a>
-        <a href="https://github.com/0xnunana" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition flex items-center gap-2">
+        <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition flex items-center gap-2">
           <BsGithub /> GitHub
         </a>
-        <a href="https://www.linkedin.com/in/paul-yao-kudaya" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition flex items-center gap-2">
+        <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition flex items-center gap-2">
           <BsLinkedin /> LinkedIn
+        </a>
+        <a href={siteConfig.scholar} target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition flex items-center gap-2">
+          <SiGooglescholar /> Google Scholar
         </a>
       </div>
 
@@ -51,12 +56,14 @@ const Contacts = () => {
           }
           toast.success('Email Sent Successfully')
         }}>
-          <input type='email' required maxLength={500} 
+          <label htmlFor='senderEmail' className='sr-only'>Your email</label>
+          <input type='email' required maxLength={500} id='senderEmail' 
             name='senderEmail'
             className='h-14 border border-black/10 rounded-xl px-4 outline-none focus:border-coral-red dark:focus:border-coral-red dark:bg-gray-800/50 dark:border-gray-700 dark:text-white transition' 
             placeholder='Your Email'
           />
-          <textarea required 
+          <label htmlFor='senderMessage' className='sr-only'>Your message</label>
+          <textarea required id='senderMessage' maxLength={5000} 
             name='senderMessage'
             className='h-52 my-3 border border-black/10 rounded-xl px-4 py-4 outline-none focus:border-coral-red dark:focus:border-coral-red dark:bg-gray-800/50 dark:border-gray-700 dark:text-white transition' 
             placeholder='Your Message'

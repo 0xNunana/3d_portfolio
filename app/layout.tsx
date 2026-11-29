@@ -6,27 +6,76 @@ import { Toaster } from "react-hot-toast";
 import Footer from "@/components/Footer";
 import Themer from "@/components/Themer";
 import { Analytics } from "@vercel/analytics/react";
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/data";
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
-  title: 'Paul Yao Kudaya — Software Engineer & AI Researcher',
-  description: 'Paul Yao Kudaya is a software engineer and AI researcher working across software engineering, computer vision, trustworthy AI and Edge AI.',
-  keywords: 'Paul Yao Kudaya, Software Engineer, AI Researcher, Computer Vision, Edge AI, Machine Learning, PyTorch, React, Next.js, Trustworthy AI',
-  authors: [{ name: 'Paul Yao Kudaya' }],
-  creator: 'Paul Yao Kudaya',
+const pageTitle = `${siteConfig.name} | Software Engineer · Applied AI & Computer Vision`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: pageTitle,
+  description: siteConfig.description,
+  keywords: [
+    'Paul Yao Kudaya',
+    'Software Engineer',
+    'Applied AI Engineer',
+    'Computer Vision Researcher',
+    'Deep Learning',
+    'Efficient Machine Learning',
+    'Edge AI',
+    'Trustworthy AI',
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://0xnunana.vercel.app',
-    title: 'Paul Yao Kudaya — Software Engineer & AI Researcher',
-    description: 'Paul Yao Kudaya is a software engineer and AI researcher working across software engineering, computer vision, trustworthy AI and Edge AI.',
-    siteName: 'Paul Yao Kudaya Portfolio',
+    type: 'profile',
+    locale: 'en_GB',
+    url: '/',
+    title: pageTitle,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    firstName: 'Paul',
+    lastName: 'Kudaya',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Paul Yao Kudaya — Software Engineer & AI Researcher',
-    description: 'Paul Yao Kudaya is a software engineer and AI researcher working across software engineering, computer vision, trustworthy AI and Edge AI.',
+    title: pageTitle,
+    description: siteConfig.description,
   },
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteConfig.name,
+  url: siteConfig.url,
+  image: `${siteConfig.url}/me.jpg`,
+  jobTitle: siteConfig.title,
+  description: siteConfig.description,
+  email: `mailto:${siteConfig.email}`,
+  // Add ORCID / X profile URLs here as they exist; each one links the identities in search.
+  sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.scholar],
+  worksFor: { '@type': 'Organization', name: 'BoxPower Inc.' },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Kwame Nkrumah University of Science and Technology',
+  },
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'University of East London',
+  },
+  knowsAbout: [
+    'Software Engineering',
+    'Computer Vision',
+    'Deep Learning',
+    'Efficient Machine Learning',
+    'Model Quantization',
+    'Trustworthy AI',
+    'Multimodal Large Language Models',
+  ],
 }
 
 export default function RootLayout({
@@ -35,11 +84,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="!scroll-smooth">
+    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved / system theme before first paint so dark-mode visitors don't see a white flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`,
+          }}
+        />
+      </head>
       <body className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-950 dark:text-gray-50 dark:text-opacity-90`}>
         <div className='bg-[#fbe2e3] absolute top-[-6rem] right-[11rem] -z-10 h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#4b2728]'></div>
         <div className='bg-[#dbd7fb] absolute top-[-1rem] left-[-35rem] -z-10 h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#2b274b]'></div>
 
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ActiveContextProvider>
           <Header />
           {children}

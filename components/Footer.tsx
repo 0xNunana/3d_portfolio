@@ -1,18 +1,23 @@
 import React from 'react'
 import { BsGithub, BsLinkedin } from 'react-icons/bs'
 import { MdEmail } from 'react-icons/md'
+import { SiGooglescholar } from 'react-icons/si'
+import { siteConfig } from '@/lib/data'
 
 const Footer = () => {
   return (
     <footer className='mb-10 px-4 text-center text-gray-500'>
         <div className="flex justify-center gap-4 mb-4">
-          <a href="https://github.com/0xnunana" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
             <BsGithub size={20} />
           </a>
-          <a href="https://www.linkedin.com/in/paul-yao-kudaya" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-600 transition">
+          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-400 hover:text-blue-600 transition">
             <BsLinkedin size={20} />
           </a>
-          <a href="mailto:kudayapaul@gmail.com" className="text-gray-400 hover:text-coral-red transition">
+          <a href={siteConfig.scholar} target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" className="text-gray-400 hover:text-blue-600 transition">
+            <SiGooglescholar size={20} />
+          </a>
+          <a href={`mailto:${siteConfig.email}`} aria-label="Email" className="text-gray-400 hover:text-coral-red transition">
             <MdEmail size={22} />
           </a>
         </div>
@@ -20,10 +25,7 @@ const Footer = () => {
           Paul Yao Kudaya &copy; {new Date().getFullYear()}
         </div>
         <p className='text-xs'>
-          Software Engineer &middot; AI Researcher
-        </p>
-        <p className='text-xs mt-2 text-gray-400'>
-          Building software. Exploring intelligent systems.
+          Software Engineer &middot; Applied AI &amp; Computer Vision &middot; Efficient ML Systems
         </p>
     </footer>
   )
