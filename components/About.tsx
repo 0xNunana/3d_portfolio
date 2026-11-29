@@ -9,7 +9,7 @@ const About = () => {
   const {ref} = NavViewer('About',0.55)
  
   return (
-    <motion.section className='mb-28 max-w-[45rem] text-center leading-8 scroll-mt-28'
+    <motion.section className='mb-28 max-w-[52rem] text-center leading-8 scroll-mt-28'
       initial={{opacity:0, y:100}}
       whileInView={{opacity:1, y:0}}
       transition={{ delay:0.2 }}
@@ -21,64 +21,54 @@ const About = () => {
       
       <div className='text-gray-700 dark:text-gray-300 space-y-4 mb-10 text-left font-palanquin'>
         <p>
-          I&apos;m a software engineer with more than six years of experience building digital products and production software.
+          I&apos;m a software engineer with more than six years of experience, and my path into the field was not a straight line.
         </p>
         <p>
-          My career began in software development, where I developed a strong foundation in frontend engineering, application architecture and product development. Over time, my interests expanded toward artificial intelligence, computer vision and machine learning.
+          I studied Agricultural Biotechnology at KNUST (2014–2018). My undergraduate research project, a controlled comparison of hatchery practices and chick development, was published in <em>Veterinary World</em> in 2019. That was my first experience of designing experiments and taking work through peer review.
         </p>
         <p>
-          I&apos;m currently completing an MSc in Computer Science, with a growing research focus on trustworthy and efficient AI. My recent work includes deep-learning experiments with DermaMNIST and research into hardware-aware optimization for real-time Edge AI.
+          I moved into software through quality assurance, then spent several years as a frontend engineer building logistics, booking and mobile applications. Since 2024 I have worked at BoxPower, building AI-assisted document tools with multimodal LLMs alongside energy and microgrid software.
         </p>
         <p>
-          I enjoy working at the boundary between software and intelligent systems — taking ideas from research and turning them into systems that can actually be tested, deployed and used.
+          I&apos;m now completing an MSc in Computer Science at the University of East London (expected 2027, funded by UNICAF). My research is on efficient and trustworthy computer vision: what compressing models for edge hardware actually costs, and whether a model&apos;s outputs and explanations can be trusted. I want to continue this work at doctoral level.
         </p>
         <p className='pt-4 font-bold'>
-          Current interests: <span className='font-normal text-gray-500 dark:text-gray-400'>Edge AI · Computer Vision · Efficient Deep Learning · Trustworthy AI · Machine Learning Systems</span>
-        </p>
-      </div>
-
-      <div className='mt-16 text-left'>
-        <h3 className='text-2xl font-bold font-montserrat mb-6 text-center'>Beyond the Code</h3>
-        <p className='text-gray-700 dark:text-gray-300 mb-4'>
-          My background is a little unconventional. I started my academic journey in Agricultural Biotechnology before moving into software engineering and eventually into computer science and AI.
-        </p>
-        <p className='text-gray-700 dark:text-gray-300'>
-          That transition shaped how I approach technology: I enjoy crossing disciplines, learning unfamiliar systems and turning theoretical ideas into working software.
+          Research interests: <span className='font-normal text-gray-500 dark:text-gray-400'>Medical computer vision · Efficient and hardware-aware deep learning · Model compression and quantization · Trustworthy and explainable AI · Robust evaluation</span>
         </p>
       </div>
 
       <div className='mt-16'>
-        <h3 className='text-2xl font-bold font-montserrat mb-8'>Career Transition</h3>
-        
-        <div className='flex flex-col items-center space-y-4 text-sm font-medium'>
-          <div className='bg-gray-100 dark:bg-gray-800 px-6 py-2 rounded-full border border-gray-200 dark:border-gray-700'>
-            <span className='font-bold mr-2'>2018</span> QA / Software Quality
-          </div>
-          <div className='h-6 border-l-2 border-gray-300 dark:border-gray-700'></div>
-          <div className='bg-gray-100 dark:bg-gray-800 px-6 py-2 rounded-full border border-gray-200 dark:border-gray-700'>
-            <span className='font-bold mr-2'>2019</span> Frontend Engineering
-          </div>
-          <div className='h-6 border-l-2 border-gray-300 dark:border-gray-700'></div>
-          <div className='bg-gray-100 dark:bg-gray-800 px-6 py-2 rounded-full border border-gray-200 dark:border-gray-700'>
-            <span className='font-bold mr-2'>2023</span> Advanced Software Engineering
-          </div>
-          <div className='h-6 border-l-2 border-gray-300 dark:border-gray-700'></div>
-          <div className='bg-gray-100 dark:bg-gray-800 px-6 py-2 rounded-full border border-gray-200 dark:border-gray-700'>
-            <span className='font-bold mr-2'>2024</span> Production Software / Energy Systems
-          </div>
-          <div className='h-6 border-l-2 border-gray-300 dark:border-gray-700'></div>
-          <div className='bg-blue-50 text-blue-900 dark:bg-blue-900/30 dark:text-blue-100 px-6 py-2 rounded-full border border-blue-200 dark:border-blue-800'>
-            <span className='font-bold mr-2'>2026</span> MSc Computer Science
-          </div>
-          <div className='h-6 border-l-2 border-blue-300 dark:border-blue-700'></div>
-          <div className='bg-blue-50 text-blue-900 dark:bg-blue-900/30 dark:text-blue-100 px-6 py-2 rounded-full border border-blue-200 dark:border-blue-800'>
-            <span className='font-bold mr-2'>2026</span> Trustworthy AI Research
-          </div>
-          <div className='h-6 border-l-2 border-coral-red border-dashed'></div>
-          <div className='bg-coral-red text-white px-8 py-3 rounded-full shadow-md font-bold'>
-            Next: Edge AI & Efficient Machine Learning
-          </div>
-        </div>
+        <h3 className='text-2xl font-bold font-montserrat mb-8'>Path so far</h3>
+
+        <ol className='flex flex-col items-center space-y-4 text-sm font-medium'>
+          {[
+            ['2014–18', 'BSc Agricultural Biotechnology, KNUST'],
+            ['2018', 'Quality Assurance, Blue Skies'],
+            ['2019', 'Frontend Engineering'],
+            ['2024', 'AI & Energy Software, BoxPower'],
+          ].map(([year, label]) => (
+            <li key={label} className='flex flex-col items-center space-y-4'>
+              <div className='bg-gray-100 dark:bg-gray-800 px-6 py-2 rounded-full border border-gray-200 dark:border-gray-700'>
+                <span className='font-bold mr-2'>{year}</span> {label}
+              </div>
+              <div className='h-6 border-l-2 border-gray-300 dark:border-gray-700' aria-hidden='true'></div>
+            </li>
+          ))}
+          {[
+            ['Aug 2026', 'Trustworthy AI, OTH Regensburg'],
+            ['Now', 'MSc Computer Science, UEL (exp. 2027)'],
+          ].map(([year, label]) => (
+            <li key={label} className='flex flex-col items-center space-y-4'>
+              <div className='bg-blue-50 text-blue-900 dark:bg-blue-900/30 dark:text-blue-100 px-6 py-2 rounded-full border border-blue-200 dark:border-blue-800'>
+                <span className='font-bold mr-2'>{year}</span> {label}
+              </div>
+              <div className='h-6 border-l-2 border-blue-300 dark:border-blue-700' aria-hidden='true'></div>
+            </li>
+          ))}
+          <li className='bg-coral-red text-white px-8 py-3 rounded-full shadow-md font-bold'>
+            Next: PhD research in efficient & trustworthy computer vision
+          </li>
+        </ol>
       </div>
 
     </motion.section>

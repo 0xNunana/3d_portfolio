@@ -1,8 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { CgWorkAlt } from "react-icons/cg";
-import { FaReact, FaPython, FaBrain } from "react-icons/fa";
-import { LuGraduationCap } from "react-icons/lu";
+import { FaReact } from "react-icons/fa";
 import { BsCodeSlash } from "react-icons/bs";
 
 // Images (Using existing ones as placeholders where appropriate, or we can use generic icons later if images are missing)
@@ -46,64 +45,91 @@ export const links = [
   },
 ] as const;
 
+export const siteConfig = {
+  name: "Paul Yao Kudaya",
+  title: "Software Engineer | Applied AI & Computer Vision | Efficient ML Systems",
+  url: "https://0xnunana.vercel.app",
+  // Kept under ~160 chars so Google shows it in full instead of truncating mid-sentence.
+  description:
+    "Software engineer (6+ years) shipping multimodal-LLM products and researching efficient, trustworthy computer vision for edge devices. MSc CS, UEL.",
+  github: "https://github.com/0xnunana",
+  linkedin: "https://www.linkedin.com/in/paul-yao-kudaya",
+  scholar: "https://scholar.google.com/citations?user=NoePg68AAAAJ",
+  email: "kudayapaul@gmail.com",
+} as const;
+
+// Single place to change when the CV is replaced.
+export const CV_PATH = "/Paul_Yao_Kudaya-Academic-CV.pdf";
+
 export const experiencesData = [
   {
     title: "Software Engineer",
-    location: "BoxPower",
-    description: "Building production software for energy infrastructure and related technical workflows, contributing to applications that combine modern web engineering with complex domain-specific systems.",
-    icon: React.createElement(BsCodeSlash),
-    date: "2024 - Present",
-  },
-  {
-    title: "Frontend Developer",
-    location: "Envisio Live",
-    description: "Building and maintaining modern web applications and user experiences, with a focus on reusable frontend architecture, performance and product usability.",
-    icon: React.createElement(FaReact),
-    date: "2023 - 2024",
-  },
-  {
-    title: "Frontend Developer",
-    location: "SmatPet Logistics",
-    description: "Developed frontend applications and digital experiences for logistics-related workflows, working across application architecture, UI development and integration with backend services.",
-    icon: React.createElement(CgWorkAlt),
-    date: "2019 - 2022",
-  },
-  {
-    title: "QA Specialist",
-    location: "Blue Skies",
-    description: "Worked in quality assurance, developing an early foundation in software quality, testing, process discipline and defect identification.",
-    icon: React.createElement(CgWorkAlt),
-    date: "2018 - 2019",
-  },
-  {
-    title: "Master's Degree in Computer Science",
-    location: "University of East London, UK",
+    location: "BoxPower Inc. · Remote from Ghana",
     description:
-      "I graduated after 6 months of studying. I immediately found a job as a front-end developer.",
-    icon: React.createElement(LuGraduationCap),
-    date: "On-going",
+      "Product engineering for an energy and microgrid company, combining AI capabilities with production web software.",
+    highlights: [
+      "Built an AI-assisted document generation and editing platform: multimodal LLMs (GPT-4o vision) turn screenshots, dashboards and structured project data into client proposals and technical documents, using tool calling and the Vercel AI SDK with a Syncfusion document editor.",
+      "Built internal tools for energy-profile manipulation so engineers can simulate electrical load configurations and microgrid designs with real-time feedback.",
+      "Next.js product engineering and deployment: Mixpanel analytics, authentication and session-management refactoring, and interactive visualisations of energy interval data.",
+    ],
+    icon: React.createElement(BsCodeSlash),
+    date: "Jul 2024 – Present",
+  },
+  {
+    title: "Software Engineer (Frontend)",
+    location: "EnvisoLive · Accra, Ghana",
+    description:
+      "Web and mobile applications for clients in a three-developer team.",
+    highlights: [
+      "Led the frontend redesign of Fichi, a booking platform for live-animal transportation.",
+      "Led the migration of Tierpass, a live-animal identity suite, from native builds to React Native.",
+    ],
+    icon: React.createElement(FaReact),
+    date: "Jan 2023 – Jun 2024",
+  },
+  {
+    title: "Software Engineer (Frontend)",
+    location: "Smatpet Logistics · Tver, Russia",
+    description:
+      "Frontend development of a freight-forwarding application for live-animal logistics, including an analytics dashboard for user-behaviour metrics.",
+    highlights: [],
+    icon: React.createElement(CgWorkAlt),
+    date: "Sep 2019 – Dec 2022",
+  },
+  {
+    title: "Quality Assurance Specialist",
+    location: "Blue Skies · Nsawam, Ghana",
+    description:
+      "Implemented an in-process quality-control system (product accuracy improved from 85% to 97%) and ran functional, regression and performance test plans.",
+    highlights: [],
+    icon: React.createElement(CgWorkAlt),
+    date: "Sep 2018 – Sep 2019",
   },
 ] as const;
 
 export const educationData = [
   {
     degree: "MSc Computer Science",
-    school: "University of East London",
-    description: "Artificial Intelligence · Machine Vision · Big Data Analytics · Advanced Software Engineering · Cloud Computing",
+    school: "University of East London (UEL)",
+    description:
+      "In progress, funded by UNICAF. Dissertation: Hardware-Aware Optimization of Deep Learning Models for Real-Time Edge Computer Vision.",
     results: [
       { subject: "Big Data Analytics", grade: "85%" },
       { subject: "Advanced Software Engineering", grade: "84%" },
-      { subject: "Artificial Intelligence & Machine Vision", grade: "82%" },
+      { subject: "AI & Machine Vision", grade: "82%" },
+      { subject: "Cloud Computing", grade: "68%" },
+      { subject: "Dissertation Proposal (formative)", grade: "83%" },
     ],
-    date: "2027",
-    icon: React.createElement(Image, { src: "/uel.png", width: 40, height: 40, alt: "UEL logo", className: "rounded-full object-contain" }),
+    date: "Expected 2027",
+    icon: React.createElement(Image, { src: "/uel.png", width: 40, height: 40, alt: "University of East London logo", className: "rounded-full object-contain" }),
   },
   {
-    degree: "International Summer School: Trustworthy AI",
-    school: "OTH Regensburg",
-    description: "Trustworthy AI · Machine Learning · Computer Vision · Blockchain · 6 ECTS",
+    degree: "International Summer School: Trustworthy AI – Machine Learning Meets Blockchain",
+    school: "OTH Regensburg, Germany",
+    description:
+      "Completed two-week programme (6 ECTS) covering trustworthy AI, machine learning and blockchain. Team project on DermaMNIST skin-lesion classification.",
     results: [],
-    date: "2026",
+    date: "10–21 Aug 2026",
     icon: React.createElement(Image, {
       src: "/oth.png",
       width: 40,
@@ -114,31 +140,44 @@ export const educationData = [
   },
   {
     degree: "BSc Agricultural Biotechnology",
-    school: "Kwame Nkrumah University of Science and Technology",
-    description: "Foundation in science, transitioning into technology and software engineering.",
+    school: "Kwame Nkrumah University of Science and Technology (KNUST)",
+    description:
+      "Training in biology and laboratory experimentation. The undergraduate research project was later published in Veterinary World (2019).",
     results: [],
-    date: "Graduated",
+    date: "2014 – 2018",
     icon: React.createElement(Image, { src: "/knust.png", width: 40, height: 40, alt: "KNUST logo", className: "rounded-full object-contain bg-white" }),
   }
 ] as const;
 
+export const publicationsData = [
+  {
+    title:
+      "Comparative analysis of hatcheries contribution to poor development of day-old chicks based on biological and immunological performance",
+    authors: ["P. P. Yeboah", "L. A. Konadu", "J. A. Hamidu", "E. A. Poku", "D. Wakpal", "P. Y. Kudaya", "A. Dey", "S. M. Siddiq"],
+    self: "P. Y. Kudaya",
+    venue: "Veterinary World",
+    details: "12(11), 1849–1857",
+    date: "November 2019",
+    doi: "10.14202/vetworld.2019.1849-1857",
+  },
+] as const;
 
 export const projectsData = [
   {
-    title: "DermaMNIST",
-    category: "Research",
-    status: "Completed / Research Project",
-    description: "Deep-learning-based skin-lesion classification exploring model behaviour, limitations and failure cases.",
-    tags: ["Python", "PyTorch", "Computer Vision", "Trustworthy AI"],
-    imageUrl: DermaMnist, // Placeholder
-    githubUrl: 'https://github.com/0xnunana/DermaMNIST',
+    title: "DermaMNIST Classifier",
+    category: "AI / ML",
+    status: "Deployed · Research Project",
+    description: "Team research project on skin-lesion classification (OTH Regensburg). I took the trained model to a public web app: FastAPI + PyTorch inference service and a Next.js frontend, containerised with Docker.",
+    tags: ["PyTorch", "FastAPI", "Next.js", "Docker", "Computer Vision"],
+    imageUrl: DermaMnist,
+    githubUrl: 'https://github.com/0xNunana/DermaMNIST',
     href: 'https://dermafrontend-nine.vercel.app/'
   },
   {
     title: "Beulah Insure",
     category: "Web",
     status: "Completed",
-    description: "Web front for a leading insurance brockerage.",
+    description: "Marketing and client-facing website for an insurance brokerage.",
     tags: ["TypeScript", "React", "Next.js"],
     imageUrl: Beulah, // Placeholder
     githubUrl: 'https://github.com/0xnunana/beulah',
@@ -218,23 +257,50 @@ export const legacyProjectsData = [
   }
 ] as const;
 
-export const skillsData = {
-  "AI & Machine Learning": [
-    "Python", "PyTorch", "Computer Vision", "Deep Learning", "CNNs", "Machine Learning", "Model Evaluation", "Trustworthy AI"
-  ],
-  "Edge & Efficient AI": [
-    "Edge AI", "Model Optimization", "Quantization", "Pruning", "Knowledge Distillation", "Hardware-Aware ML", "TinyML"
-  ],
+// level: "production" = used in shipped work; "research" = used in MSc / research projects; "learning" = currently developing.
+export type SkillLevel = "production" | "research" | "learning";
+
+export const skillsData: Record<string, { name: string; level: SkillLevel }[]> = {
   "Software Engineering": [
-    "TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Python", "REST APIs", "PostgreSQL", "Prisma"
+    { name: "TypeScript", level: "production" },
+    { name: "JavaScript", level: "production" },
+    { name: "React", level: "production" },
+    { name: "Next.js", level: "production" },
+    { name: "Node.js", level: "production" },
+    { name: "React Native", level: "production" },
+    { name: "Tailwind CSS", level: "production" },
+    { name: "PostgreSQL", level: "production" },
+    { name: "Prisma", level: "production" },
+    { name: "Supabase", level: "production" },
+    { name: "Python", level: "research" },
+    { name: "FastAPI", level: "research" },
   ],
-  "Cloud & Infrastructure": [
-    "Docker", "Linux", "Vercel", "DigitalOcean", "Nginx", "PM2", "CI/CD"
+  "Applied AI & Machine Learning": [
+    { name: "Multimodal LLM integration", level: "production" },
+    { name: "Tool calling / AI workflows", level: "production" },
+    { name: "Vercel AI SDK", level: "production" },
+    { name: "PyTorch", level: "research" },
+    { name: "Computer Vision", level: "research" },
+    { name: "CNNs", level: "research" },
+    { name: "Model Evaluation", level: "research" },
+    { name: "Model Deployment", level: "research" },
+    { name: "scikit-learn", level: "research" },
   ],
-  "Mobile": [
-    "React Native", "Expo"
+  "Efficient & Trustworthy AI": [
+    { name: "Post-training Quantization (INT8 / 4-bit)", level: "research" },
+    { name: "ONNX Runtime", level: "research" },
+    { name: "TensorRT", level: "research" },
+    { name: "Latency & Energy Benchmarking", level: "research" },
+    { name: "Explanation Grounding Evaluation", level: "research" },
+    { name: "Imbalanced-data Evaluation", level: "research" },
+    { name: "Structured Pruning", level: "learning" },
+    { name: "Edge Deployment (Raspberry Pi 5)", level: "learning" },
   ],
-  "Research & Data": [
-    "Jupyter", "Pandas", "NumPy", "Matplotlib", "Experimentation", "Data Analysis"
-  ]
+  "Tools & Infrastructure": [
+    { name: "Git & GitHub", level: "production" },
+    { name: "Vercel", level: "production" },
+    { name: "Docker", level: "production" },
+    { name: "Linux", level: "production" },
+    { name: "CUDA", level: "research" },
+  ],
 };

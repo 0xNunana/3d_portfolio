@@ -5,89 +5,66 @@ import SectionTitle from './SectionTitle'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 
+const cards = [
+  {
+    kicker: 'MSc Research',
+    title: 'Hardware-Aware Edge Computer Vision',
+    text: 'Measuring how quantization and pruning change accuracy, latency, memory and energy for compact vision models on a laptop GPU and a Raspberry Pi 5, including effects on minority classes that aggregate accuracy hides.',
+    tags: ['PyTorch', 'ONNX Runtime', 'TensorRT', 'INT8', 'Edge AI'],
+    href: '#research',
+    cta: 'Dissertation details',
+  },
+  {
+    kicker: 'Independent Research',
+    title: 'Explainable VLMs for Anomaly Detection',
+    text: 'Testing whether vision-language model explanations of industrial defects are supported by pixel-level evidence, and whether that survives quantization to 4-bit.',
+    tags: ['Vision-Language Models', 'MVTec AD', 'Quantization', 'Explainability'],
+    href: '#research',
+    cta: 'Research direction',
+  },
+  {
+    kicker: 'Production Engineering',
+    title: 'AI Document Tools at BoxPower',
+    text: 'Building an AI-assisted platform that turns screenshots, dashboards and project data into client proposals and technical documents, alongside microgrid and energy-profile tooling.',
+    tags: ['Next.js', 'Multimodal LLMs', 'Vercel AI SDK', 'Tool Calling'],
+    href: '#experience',
+    cta: 'View experience',
+  },
+]
+
 const Currently = () => {
   return (
-    <section className='mb-28 max-w-[60rem] w-full text-center sm:mb-40 scroll-mt-28' id='currently'>
+    <section className='mb-28 max-w-[68rem] w-full text-center sm:mb-40 scroll-mt-28' id='currently'>
       <SectionTitle>What I&apos;m working on</SectionTitle>
       <p className='text-gray-600 dark:text-white/80 mb-10 text-lg'>
-        My work currently sits at the intersection of software engineering, machine learning and efficient AI systems.
+        Two research questions about efficient, trustworthy vision models, and one production AI product.
       </p>
 
       <div className='grid grid-cols-1 md:grid-cols-3 gap-6 text-left'>
-        {/* Card 1 */}
-        <motion.div
-          className='bg-gray-100 border border-black/5 dark:bg-white/10 dark:border-white/10 rounded-xl p-6 flex flex-col h-full hover:bg-gray-200 dark:hover:bg-white/20 transition group'
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h3 className='text-xl font-bold mb-2'>AI Research</h3>
-          <h4 className='font-semibold text-gray-700 dark:text-gray-300 mb-4'>DermaMNIST</h4>
-          <p className='text-gray-600 dark:text-white/70 text-sm mb-6 flex-grow'>
-            Investigating skin-lesion image classification with deep learning, with particular attention to model behaviour, failure modes and out-of-distribution performance.
-          </p>
-          <div className='flex flex-wrap gap-2 mb-6'>
-            {['Python', 'PyTorch', 'Computer Vision', 'CNNs', 'Model Evaluation'].map((tag) => (
-              <span key={tag} className='bg-black/[0.7] px-2 py-1 text-[0.6rem] uppercase tracking-wider text-white rounded-full dark:text-white/70'>
-                {tag}
-              </span>
-            ))}
-          </div>
-          <Link href="#research" className='font-medium text-blue-600 dark:text-blue-400 group-hover:underline mt-auto inline-flex items-center'>
-            View Research &rarr;
-          </Link>
-        </motion.div>
-
-        {/* Card 2 */}
-        <motion.div
-          className='bg-gray-100 border border-black/5 dark:bg-white/10 dark:border-white/10 rounded-xl p-6 flex flex-col h-full hover:bg-gray-200 dark:hover:bg-white/20 transition group'
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          <h3 className='text-xl font-bold mb-2'>Edge AI</h3>
-          <h4 className='font-semibold text-gray-700 dark:text-gray-300 mb-4'>Hardware-Aware Deep Learning</h4>
-          <p className='text-gray-600 dark:text-white/70 text-sm mb-6 flex-grow'>
-            MSc research exploring how deep-learning models can be optimized for different edge hardware configurations while balancing accuracy, latency, memory usage and computational efficiency.
-          </p>
-          <div className='flex flex-wrap gap-2 mb-6'>
-            {['Edge AI', 'Deep Learning', 'Model Optimization', 'Computer Vision', 'Embedded AI'].map((tag) => (
-              <span key={tag} className='bg-black/[0.7] px-2 py-1 text-[0.6rem] uppercase tracking-wider text-white rounded-full dark:text-white/70'>
-                {tag}
-              </span>
-            ))}
-          </div>
-          <Link href="#research" className='font-medium text-blue-600 dark:text-blue-400 group-hover:underline mt-auto inline-flex items-center'>
-            Research Direction &rarr;
-          </Link>
-        </motion.div>
-
-        {/* Card 3 */}
-        <motion.div
-          className='bg-gray-100 border border-black/5 dark:bg-white/10 dark:border-white/10 rounded-xl p-6 flex flex-col h-full hover:bg-gray-200 dark:hover:bg-white/20 transition group'
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <h3 className='text-xl font-bold mb-2'>Production Engineering</h3>
-          <h4 className='font-semibold text-gray-700 dark:text-gray-300 mb-4'>Software & Energy Systems</h4>
-          <p className='text-gray-600 dark:text-white/70 text-sm mb-6 flex-grow'>
-            Building production software at BoxPower, working on applications and systems supporting energy infrastructure and related workflows.
-          </p>
-          <div className='flex flex-wrap gap-2 mb-6'>
-            {['TypeScript', 'React', 'Next.js', 'Python', 'Cloud', 'Software Engineering'].map((tag) => (
-              <span key={tag} className='bg-black/[0.7] px-2 py-1 text-[0.6rem] uppercase tracking-wider text-white rounded-full dark:text-white/70'>
-                {tag}
-              </span>
-            ))}
-          </div>
-          <Link href="#experience" className='font-medium text-blue-600 dark:text-blue-400 group-hover:underline mt-auto inline-flex items-center'>
-            View Experience &rarr;
-          </Link>
-        </motion.div>
-
+        {cards.map((card, i) => (
+          <motion.div
+            key={card.title}
+            className='bg-gray-100 border border-black/5 dark:bg-white/10 dark:border-white/10 rounded-xl p-6 flex flex-col h-full hover:bg-gray-200 dark:hover:bg-white/20 transition group'
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1 }}
+            viewport={{ once: true }}
+          >
+            <span className='text-xs font-bold uppercase tracking-wider text-coral-red mb-2'>{card.kicker}</span>
+            <h3 className='text-xl font-bold mb-4'>{card.title}</h3>
+            <p className='text-gray-600 dark:text-white/70 text-sm mb-6 flex-grow leading-relaxed'>{card.text}</p>
+            <ul className='flex flex-wrap gap-2 mb-6'>
+              {card.tags.map((tag) => (
+                <li key={tag} className='bg-black/[0.7] px-2 py-1 text-[0.6rem] uppercase tracking-wider text-white rounded-full dark:text-white/70'>
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            <Link href={card.href} className='font-medium text-blue-600 dark:text-blue-400 group-hover:underline mt-auto inline-flex items-center'>
+              {card.cta} &rarr;
+            </Link>
+          </motion.div>
+        ))}
       </div>
     </section>
   )

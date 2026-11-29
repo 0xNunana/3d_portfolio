@@ -1,6 +1,5 @@
 'use client'
 
-import { projectsData } from '@/lib/data'
 import { useScroll, motion, useTransform } from 'framer-motion'
 import Image from 'next/image'
 import React, { useRef } from 'react'
@@ -61,6 +60,7 @@ const ProjectCard = ({ title, description, tags, imageUrl, category, status }: P
           src={imageUrl}
           alt={`Screenshot of ${title}`}
           quality={95}
+          sizes="452px"
           className="absolute hidden sm:block top-8 -right-40 w-[28.25rem] rounded-t-lg shadow-2xl
           transition 
           group-hover:scale-[1.04]

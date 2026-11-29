@@ -7,7 +7,7 @@ import { BsGithub } from 'react-icons/bs'
 const Github = () => {
   return (
     <motion.section 
-      className="mb-28 max-w-[53rem] w-full text-center"
+      className="mb-28 max-w-[64rem] w-full text-center"
       initial={{opacity: 0, y: 50}}
       whileInView={{opacity: 1, y: 0}}
       viewport={{once: true}}
