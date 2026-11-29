@@ -1,30 +1,22 @@
-import About from "@/components/About";
-import Contacts from "@/components/Contacts";
-import Experience from "@/components/Experience";
-import Footer from "@/components/Footer";
-
-import Projects from "@/components/Projects";
-import SectionDiv from "@/components/SectionDiv";
-import Skills from "@/components/Skills";
-import Intro from "@/components/intro";
-import Currently from "@/components/Currently";
-import Research from "@/components/Research";
-import Education from "@/components/Education";
-import Github from "@/components/Github";
+import Hero from "@/components/home/Hero";
+import Practice from "@/components/home/Practice";
+import ResearchIndex from "@/components/home/ResearchIndex";
+import Engineering from "@/components/home/Engineering";
+import About from "@/components/home/About";
+import { Education, Publications } from "@/components/home/Credentials";
+import Contact from "@/components/home/Contact";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center px-4">
-      <Intro />
-      <Currently />
-      <Research />
-      <Projects />
-      <Experience />
-      <Education />
-      <Skills />
+    <div className="page-enter">
+      <Hero />
+      <Practice />
+      <ResearchIndex />
+      <Engineering />
       <About />
-      <Github />
-      <Contacts />
-    </main>
+      <Education />
+      <Publications />
+      <Contact />
+    </div>
   );
 }

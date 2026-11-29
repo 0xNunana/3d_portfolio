@@ -1,65 +1,46 @@
 "use server";
-import React from "react";
+
 import { Resend } from "resend";
+import { site } from "@/lib/content";
 
+export type ContactState =
+  | { status: "idle" }
+  | { status: "success" }
+  | { status: "error"; message: string; fields?: Partial<Record<"name" | "email" | "message", string>> };
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const getErrorMessage = (error: unknown): string => {
-  let message: string;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  if (error instanceof Error) {
-    message = error.message;
-  } else if (error && typeof error === "object" && "message" in error) {
-    message = String(error.message);
-  } else if (typeof error === "string") {
-    message = error;
-  } else {
-    message = "Something went wrong";
+export async function sendMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
+  // Honeypot: real visitors never see or fill this field.
+  if (String(formData.get("company") ?? "").trim()) return { status: "success" };
+
+  const name = String(formData.get("name") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim();
+  const message = String(formData.get("message") ?? "").trim();
+
+  const fields: Partial<Record<"name" | "email" | "message", string>> = {};
+  if (!name || name.length > 120) fields.name = "Please add your name.";
+  if (!EMAIL.test(email) || email.length > 320) fields.email = "Please enter a valid email address.";
+  if (message.length < 10) fields.message = "Please write at least a sentence.";
+  if (message.length > 5000) fields.message = "Please keep it under 5,000 characters.";
+  if (Object.keys(fields).length) return { status: "error", message: "Please check the highlighted fields.", fields };
+
+  if (!process.env.RESEND_API_KEY) {
+    return { status: "error", message: `The form is unavailable right now. Please email ${site.email} directly.` };
   }
 
-  return message;
-};
-
-export const sendEmail = async (formData: FormData) => {
-
-
-  const sender = formData.get('senderEmail')
-  const message = formData.get('senderMessage')
-
-
-  if (!message || typeof message !== 'string') {
-    return {
-      error: 'No message in field'
-    }
-  }
-  if (!sender || typeof sender !== 'string') {
-    return {
-      error: 'Please provide your email address'
-    }
-  }
   try {
-    const { data, error } = await resend.emails.send({
-      from: ` Portfolio <onboarding@resend.dev>`,
-      to: 'kudayapaul@gmail.com',
-      subject: 'Message from Portfolio Form',
-      replyTo: sender,
-      text: message
-      // react: React.createElement(ContactFormEmail, {
-      //     message: message,
-      //     senderEmail: sender,
-      //   }),
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+      from: "Portfolio <onboarding@resend.dev>",
+      to: site.email,
+      replyTo: email,
+      subject: `Portfolio message from ${name}`,
+      text: `${message}\n\n— ${name} <${email}>`,
     });
-
-    if (error) {
-      return { error: getErrorMessage(error) };
-    }
-
-    return {
-      data: data?.id,
-    };
-  } catch (error: unknown) {
-    return {
-      error: getErrorMessage(error),
-    };
+    if (error) throw new Error(error.message);
+    return { status: "success" };
+  } catch {
+    return { status: "error", message: `Your message could not be sent. Please email ${site.email} directly.` };
   }
-};
+}

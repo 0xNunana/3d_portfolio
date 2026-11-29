@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    qualities: [75, 95]
-  }
-}
+  // Pin the workspace root: a package-lock.json in the home directory otherwise confuses Turbopack.
+  turbopack: { root: __dirname },
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

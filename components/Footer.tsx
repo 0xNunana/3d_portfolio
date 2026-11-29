@@ -1,34 +1,42 @@
-import React from 'react'
-import { BsGithub, BsLinkedin } from 'react-icons/bs'
-import { MdEmail } from 'react-icons/md'
-import { SiGooglescholar } from 'react-icons/si'
-import { siteConfig } from '@/lib/data'
+import Link from "next/link";
+import { site } from "@/lib/content";
 
-const Footer = () => {
+const links = [
+  { label: "Email", href: `mailto:${site.email}` },
+  { label: "GitHub", href: site.github },
+  { label: "LinkedIn", href: site.linkedin },
+  { label: "Google Scholar", href: site.scholar },
+  { label: "CV (PDF)", href: site.cv },
+];
+
+export default function Footer() {
   return (
-    <footer className='mb-10 px-4 text-center text-gray-500'>
-        <div className="flex justify-center gap-4 mb-4">
-          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
-            <BsGithub size={20} />
-          </a>
-          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-400 hover:text-blue-600 transition">
-            <BsLinkedin size={20} />
-          </a>
-          <a href={siteConfig.scholar} target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" className="text-gray-400 hover:text-blue-600 transition">
-            <SiGooglescholar size={20} />
-          </a>
-          <a href={`mailto:${siteConfig.email}`} aria-label="Email" className="text-gray-400 hover:text-coral-red transition">
-            <MdEmail size={22} />
-          </a>
+    <footer className="border-t border-line">
+      <div className="mx-auto grid max-w-[90rem] gap-10 px-5 py-14 sm:px-8 md:grid-cols-12 lg:px-12">
+        <div className="md:col-span-6">
+          <p className="text-2xl font-medium tracking-[-0.03em]">{site.name}</p>
+          <p className="mt-2 max-w-sm text-sm text-muted">
+            Software engineer working on applied AI, computer vision and efficient machine learning. Based in {site.location}.
+          </p>
         </div>
-        <div className='mb-2 font-semibold text-gray-700 dark:text-gray-300 font-montserrat'>
-          Paul Yao Kudaya &copy; {new Date().getFullYear()}
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm md:col-span-4">
+          {links.map((l) => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="text-muted transition-colors hover:text-paper"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col justify-between gap-4 md:col-span-2 md:items-end">
+          <Link href="#main" className="label hover:text-paper">Back to top ↑</Link>
+          <p className="label">© {new Date().getFullYear()}</p>
         </div>
-        <p className='text-xs'>
-          Software Engineer &middot; Applied AI &amp; Computer Vision &middot; Efficient ML Systems
-        </p>
+      </div>
     </footer>
-  )
+  );
 }
-
-export default Footer

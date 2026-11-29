@@ -1,49 +1,60 @@
-import { ImageResponse } from 'next/og'
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const alt = 'Paul Yao Kudaya: Software Engineer | Applied AI & Computer Vision | Efficient ML Systems'
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+export const alt = "Paul Yao Kudaya: Software Engineer, Applied AI and Computer Vision";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  // A face in the link preview gets noticeably more clicks on LinkedIn / X / Slack than text alone.
-  const photo = await readFile(join(process.cwd(), 'public/me.jpg'))
-  const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`
+  const photo = await readFile(join(process.cwd(), "public/me.jpg"));
+  const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
+
+  // A faint 28 × 28 lattice echoes the hero object.
+  const dots = [];
+  for (let j = 0; j < 14; j++)
+    for (let i = 0; i < 14; i++)
+      dots.push(
+        <div
+          key={`${i}-${j}`}
+          style={{
+            position: "absolute",
+            left: 760 + i * 30,
+            top: 60 + j * 36,
+            width: 4,
+            height: 4,
+            borderRadius: 4,
+            background: j > 8 && i < 6 ? "#c9f53b" : "#f1eee8",
+            opacity: 0.12 + (j / 14) * 0.25,
+          }}
+        />,
+      );
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          padding: '80px',
-          gap: 64,
-          background: '#f9fafb',
-          color: '#030712',
-          fontFamily: 'sans-serif',
-        }}
-      >
-        <img
-          src={photoSrc}
-          width={320}
-          height={320}
-          style={{ borderRadius: 9999, objectFit: 'cover', border: '8px solid white', boxShadow: '0 20px 40px rgba(0,0,0,0.15)' }}
-        />
-        <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-          <div style={{ display: 'flex', width: 96, height: 8, background: '#FF6452', borderRadius: 4, marginBottom: 32 }} />
-          <div style={{ display: 'flex', fontSize: 64, fontWeight: 700 }}>Paul Yao Kudaya</div>
-          <div style={{ display: 'flex', fontSize: 36, marginTop: 16, color: '#374151' }}>
-            Software Engineer & AI Researcher
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#0b0b0c", color: "#f1eee8", padding: 72, position: "relative", fontFamily: "sans-serif" }}>
+        {dots}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 20, letterSpacing: 2, color: "#9a968f" }}>
+            <div style={{ width: 10, height: 10, borderRadius: 10, background: "#c9f53b" }} />
+            SOFTWARE ENGINEER · APPLIED AI · COMPUTER VISION
           </div>
-          <div style={{ display: 'flex', fontSize: 25, marginTop: 32, color: '#6b7280' }}>
-            Applied AI & Computer Vision · Efficient ML Systems
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 40 }}>
+            <img src={photoSrc} alt="" width={180} height={225} style={{ objectFit: "cover", filter: "grayscale(1)", border: "1px solid rgba(255,255,255,0.18)" }} />
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <div style={{ fontSize: 104, lineHeight: 0.9, letterSpacing: -5, display: "flex" }}>Paul Yao</div>
+              <div style={{ fontSize: 104, lineHeight: 0.9, letterSpacing: -5, display: "flex" }}>
+                Kudaya<span style={{ color: "#c9f53b" }}>.</span>
+              </div>
+            </div>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#9a968f", borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: 20 }}>
+            <span>Efficient, trustworthy computer vision · MSc CS, UEL</span>
+            <span>Accra, Ghana</span>
           </div>
         </div>
       </div>
     ),
-    size
-  )
+    size,
+  );
 }

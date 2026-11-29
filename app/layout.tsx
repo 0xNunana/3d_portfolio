@@ -1,113 +1,125 @@
-import Header from "@/components/Header";
 import "./globals.css";
-import { Inter } from "next/font/google";
-import ActiveContextProvider from "@/components/ActiveContextProvider";
-import { Toaster } from "react-hot-toast";
-import Footer from "@/components/Footer";
-import Themer from "@/components/Themer";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
-import type { Metadata } from "next";
-import { siteConfig } from "@/lib/data";
-const inter = Inter({ subsets: ["latin"] });
+import { site, publications } from "@/lib/content";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 
-const pageTitle = `${siteConfig.name} | Software Engineer · Applied AI & Computer Vision`;
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const pageTitle = `${site.name} · Software Engineer, Applied AI & Computer Vision`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: pageTitle,
-  description: siteConfig.description,
+  metadataBase: new URL(site.url),
+  title: { default: pageTitle, template: `%s · ${site.name}` },
+  description: site.description,
   keywords: [
-    'Paul Yao Kudaya',
-    'Software Engineer',
-    'Applied AI Engineer',
-    'Computer Vision Researcher',
-    'Deep Learning',
-    'Efficient Machine Learning',
-    'Edge AI',
-    'Trustworthy AI',
+    site.name,
+    "Software Engineer",
+    "Applied AI",
+    "Computer Vision",
+    "Efficient Machine Learning",
+    "Edge AI",
+    "Model Quantization",
+    "Trustworthy AI",
+    "Medical Image Analysis",
   ],
-  authors: [{ name: siteConfig.name, url: siteConfig.url }],
-  creator: siteConfig.name,
-  alternates: { canonical: '/' },
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
-    type: 'profile',
-    locale: 'en_GB',
-    url: '/',
+    type: "profile",
+    locale: "en_GB",
+    url: "/",
     title: pageTitle,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    firstName: 'Paul',
-    lastName: 'Kudaya',
+    description: site.description,
+    siteName: site.name,
+    firstName: "Paul",
+    lastName: "Kudaya",
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: pageTitle,
-    description: siteConfig.description,
-  },
-}
+  twitter: { card: "summary_large_image", title: pageTitle, description: site.description },
+};
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: siteConfig.name,
-  url: siteConfig.url,
-  image: `${siteConfig.url}/me.jpg`,
-  jobTitle: siteConfig.title,
-  description: siteConfig.description,
-  email: `mailto:${siteConfig.email}`,
-  // Add ORCID / X profile URLs here as they exist; each one links the identities in search.
-  sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.scholar],
-  worksFor: { '@type': 'Organization', name: 'BoxPower Inc.' },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Kwame Nkrumah University of Science and Technology',
-  },
-  affiliation: {
-    '@type': 'CollegeOrUniversity',
-    name: 'University of East London',
-  },
-  knowsAbout: [
-    'Software Engineering',
-    'Computer Vision',
-    'Deep Learning',
-    'Efficient Machine Learning',
-    'Model Quantization',
-    'Trustworthy AI',
-    'Multimodal Large Language Models',
+export const viewport: Viewport = {
+  themeColor: "#0b0b0c",
+  colorScheme: "dark",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+      url: site.url,
+      image: `${site.url}/me.jpg`,
+      email: `mailto:${site.email}`,
+      jobTitle: "Software Engineer",
+      description: site.description,
+      homeLocation: { "@type": "Place", name: site.location },
+      worksFor: { "@type": "Organization", name: "BoxPower" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Kwame Nkrumah University of Science and Technology" },
+      affiliation: { "@type": "CollegeOrUniversity", name: "University of East London" },
+      sameAs: [site.github, site.linkedin, site.scholar],
+      knowsAbout: [
+        "Software Engineering",
+        "Computer Vision",
+        "Deep Learning",
+        "Model Quantization",
+        "Edge AI",
+        "Trustworthy AI",
+        "Multimodal Large Language Models",
+      ],
+    },
+    ...publications.map((p) => ({
+      "@type": "ScholarlyArticle",
+      headline: p.title,
+      datePublished: p.year,
+      isPartOf: { "@type": "Periodical", name: p.venue },
+      sameAs: `https://doi.org/${p.doi}`,
+      author: p.authors.map((name) =>
+        name === p.self ? { "@id": `${site.url}/#person` } : { "@type": "Person", name },
+      ),
+    })),
   ],
-}
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="!scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        {/* Apply the saved / system theme before first paint so dark-mode visitors don't see a white flash. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`,
-          }}
-        />
+        {/* Marks the page as scripted before first paint, so reveal animations only hide
+            content when the script that reveals it is guaranteed to run. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-950 dark:text-gray-50 dark:text-opacity-90`}>
-        <div className='bg-[#fbe2e3] absolute top-[-6rem] right-[11rem] -z-10 h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#4b2728]'></div>
-        <div className='bg-[#dbd7fb] absolute top-[-1rem] left-[-35rem] -z-10 h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#2b274b]'></div>
-
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <ActiveContextProvider>
-          <Header />
-          {children}
-          <Footer />
-          <Themer />
-          <Toaster position='top-right' />
-        </ActiveContextProvider>
+      <body className="min-h-svh overflow-x-clip">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+        >
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <RevealObserver />
         <Analytics />
       </body>
     </html>
