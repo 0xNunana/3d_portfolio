@@ -16,8 +16,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: pageTitle,
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  category: 'technology',
   keywords: [
     'Paul Yao Kudaya',
+    'Paul Kudaya',
+    'Yao Kudaya',
+    'Kudaya',
+    '0xNunana',
+    'Paul Yao Kudaya portfolio',
+    'Paul Yao Kudaya research',
+    'Software Engineer Ghana',
     'Software Engineer',
     'Applied AI Engineer',
     'Computer Vision Researcher',
@@ -29,7 +38,25 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   alternates: { canonical: '/' },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  // Search-console ownership tokens. Set these in Vercel env vars once you register the domain;
+  // unset values are simply omitted from the page.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   openGraph: {
     type: 'profile',
     locale: 'en_GB',
@@ -47,34 +74,70 @@ export const metadata: Metadata = {
   },
 }
 
-const personJsonLd = {
+const personId = `${siteConfig.url}/#person`
+const websiteId = `${siteConfig.url}/#website`
+
+// One @graph so Google can tie the site, the profile page and the person together
+// (this is what feeds the knowledge panel for name searches).
+const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: siteConfig.name,
-  url: siteConfig.url,
-  image: `${siteConfig.url}/me.jpg`,
-  jobTitle: siteConfig.title,
-  description: siteConfig.description,
-  email: `mailto:${siteConfig.email}`,
-  // Add ORCID / X profile URLs here as they exist; each one links the identities in search.
-  sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.scholar],
-  worksFor: { '@type': 'Organization', name: 'BoxPower Inc.' },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Kwame Nkrumah University of Science and Technology',
-  },
-  affiliation: {
-    '@type': 'CollegeOrUniversity',
-    name: 'University of East London',
-  },
-  knowsAbout: [
-    'Software Engineering',
-    'Computer Vision',
-    'Deep Learning',
-    'Efficient Machine Learning',
-    'Model Quantization',
-    'Trustworthy AI',
-    'Multimodal Large Language Models',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: siteConfig.name,
+      givenName: 'Paul',
+      additionalName: 'Yao',
+      familyName: 'Kudaya',
+      alternateName: ['Paul Kudaya', 'Yao Kudaya', '0xNunana'],
+      url: siteConfig.url,
+      image: `${siteConfig.url}/me.jpg`,
+      jobTitle: siteConfig.title,
+      description: siteConfig.description,
+      email: `mailto:${siteConfig.email}`,
+      nationality: { '@type': 'Country', name: 'Ghana' },
+      // Add ORCID / X profile URLs here as they exist; each one links the identities in search.
+      sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.scholar],
+      worksFor: { '@type': 'Organization', name: 'BoxPower Inc.' },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Kwame Nkrumah University of Science and Technology',
+      },
+      // MSc in progress, so a current affiliation rather than alumni.
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: 'University of East London',
+      },
+      knowsAbout: [
+        'Software Engineering',
+        'Computer Vision',
+        'Deep Learning',
+        'Efficient Machine Learning',
+        'Model Quantization',
+        'Trustworthy AI',
+        'Multimodal Large Language Models',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      alternateName: ['Paul Kudaya', 'paulyaokudaya.com'],
+      description: siteConfig.description,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteConfig.url}/#profilepage`,
+      url: siteConfig.url,
+      name: pageTitle,
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': personId },
+      about: { '@id': personId },
+      inLanguage: 'en',
+    },
   ],
 }
 
@@ -99,7 +162,7 @@ export default function RootLayout({
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ActiveContextProvider>
           <Header />

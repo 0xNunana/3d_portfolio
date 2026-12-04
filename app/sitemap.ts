@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { siteConfig } from '@/lib/data'
+import { siteConfig, CV_PATH } from '@/lib/data'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -8,6 +8,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
+      images: [`${siteConfig.url}/me.jpg`],
+    },
+    {
+      // Google indexes PDFs; the CV is a strong page for name searches.
+      url: `${siteConfig.url}${CV_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.6,
     },
   ]
 }
