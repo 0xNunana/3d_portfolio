@@ -48,7 +48,7 @@ export const links = [
 export const siteConfig = {
   name: "Paul Yao Kudaya",
   title: "Software Engineer | Applied AI & Computer Vision | Efficient ML Systems",
-  url: "https://paulyaokudaya.com",
+  url: "https://www.paulyaokudaya.com",
   // Kept under ~160 chars so Google shows it in full instead of truncating mid-sentence.
   description:
     "Software engineer (6+ years) shipping multimodal-LLM products and researching efficient, trustworthy computer vision for edge devices. MSc CS, UEL.",
