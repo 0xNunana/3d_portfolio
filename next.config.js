@@ -3,6 +3,19 @@ const nextConfig = {
   images: {
     qualities: [75, 95]
   },
+  async headers() {
+    // The CV keeps one file name across updates (scripts/update-cv.sh), so it must always be revalidated.
+    // Keep this source in step with CV_PATH in lib/data.ts.
+    return [
+      {
+        source: '/Paul_Yao_Kudaya-Academic-CV.pdf',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+          { key: 'Content-Disposition', value: 'inline; filename="Paul_Yao_Kudaya-Academic-CV.pdf"' },
+        ],
+      },
+    ]
+  },
   async redirects() {
     // Consolidate ranking onto the custom domain: the old Vercel URL 301s to www.paulyaokudaya.com
     // (straight to www, one hop) so its existing backlinks and indexed pages transfer instead of competing as a duplicate.

@@ -7,7 +7,7 @@ import { BsArrowRight } from 'react-icons/bs'
 import { HiDownload } from 'react-icons/hi'
 
 import { NavViewer } from '@/lib/navView'
-import { CV_PATH } from '@/lib/data'
+import { CV_PATH, CV_UPDATED } from '@/lib/data'
 
 
 const Intro = () => {
@@ -90,6 +90,7 @@ const Intro = () => {
         <a
           href={CV_PATH}
           download
+          title={`Academic CV, updated ${new Date(CV_UPDATED).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`}
           className='group border border-coral-red  hover:scale-105 active:scale-100 transition bg-white text-coral-red dark:text-coral-red dark:bg-white  px-7 py-3 flex items-center gap-2 rounded-full'
         >
           Download CV <HiDownload className='group-hover:translate-y-1 transition' />

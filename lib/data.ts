@@ -58,8 +58,10 @@ export const siteConfig = {
   email: "kudayapaul@gmail.com",
 } as const;
 
-// Single place to change when the CV is replaced.
+// The CV is swapped with scripts/update-cv.sh, which keeps this file name and bumps CV_UPDATED.
+// Short public address: /cv (app/cv/route.ts redirects here).
 export const CV_PATH = "/Paul_Yao_Kudaya-Academic-CV.pdf";
+export const CV_UPDATED = "2026-12-05";
 
 export const experiencesData = [
   {
