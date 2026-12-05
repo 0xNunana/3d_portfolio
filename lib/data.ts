@@ -70,9 +70,10 @@ export const experiencesData = [
     description:
       "Product engineering for an energy and microgrid company, combining AI capabilities with production web software.",
     highlights: [
-      "Built an AI-assisted document generation and editing platform: multimodal LLMs (GPT-4o vision) turn screenshots, dashboards and structured project data into client proposals and technical documents, using tool calling and the Vercel AI SDK with a Syncfusion document editor.",
-      "Built internal tools for energy-profile manipulation so engineers can simulate electrical load configurations and microgrid designs with real-time feedback.",
-      "Next.js product engineering and deployment: Mixpanel analytics, authentication and session-management refactoring, and interactive visualisations of energy interval data.",
+      "AI proposal generator (GPT-4o, Vercel AI SDK): the model calls tools that pull a design's financial, cost and hardware data, then returns a Zod-validated document plan that is rendered to Word through about 25 custom DOCX builders. A multimodal assist endpoint rewrites selected text from an instruction and a page screenshot.",
+      "Microgrid design and energy modelling: the front end for NREL REopt optimisation jobs, a PV production calculator tested against NREL PVWatts output, EV charging loads through NREL EnSite, and an NSRDB weather-data cache in AWS S3.",
+      "Document infrastructure: a build and release pipeline (Python, Rust patch series, WebAssembly, GitHub Actions) for five open-source in-browser editors, real-time collaborative Word editing over SignalR, and a Scope of Work and bid-form generator.",
+      "Product data and platform work: schema-driven tools with a React Flow schema canvas and a visual SQL query builder, plus Auth0 access control and Mixpanel analytics with KPI dashboards across several BoxPower apps.",
     ],
     icon: React.createElement(BsCodeSlash),
     date: "Jul 2024 – Present",
