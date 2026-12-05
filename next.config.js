@@ -20,6 +20,9 @@ const nextConfig = {
     // Consolidate ranking onto the custom domain: the old Vercel URL 301s to www.paulyaokudaya.com
     // (straight to www, one hop) so its existing backlinks and indexed pages transfer instead of competing as a duplicate.
     return [
+      // CV files from earlier versions of the site: send old links to the current CV.
+      { source: '/CV.pdf', destination: '/cv', permanent: true },
+      { source: '/PAUL%20YAO%20KUDAYA-august-cv.pdf', destination: '/cv', permanent: true },
       {
         source: '/:path*',
         has: [{ type: 'host', value: '0xnunana.vercel.app' }],
