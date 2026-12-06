@@ -6,3 +6,22 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+
+/* Header entrance: CSS so it runs without waiting for JavaScript (see Header.tsx). */
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-100px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-drop-in { animation: drop-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-drop-in { animation: none; }
+}
+
+/* Failsafe: framer-motion renders hidden (opacity:0) until JavaScript runs. If the app has not
+   started after a few seconds (old/slow Safari, blocked script), the inline script in layout.tsx
+   adds this class and everything is shown without animation. */
+html.motion-fallback [style*="opacity:0"],
+html.motion-fallback [style*="opacity: 0"] {
+  opacity: 1 !important;
+  transform: none !important;
+}

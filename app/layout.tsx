@@ -155,6 +155,13 @@ export default function RootLayout({
             __html: `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`,
           }}
         />
+        {/* If React hasn't started within 3s (very old Safari, slow device, script blocked), reveal the
+            content that animations keep hidden. Plain ES5 so it runs on any browser. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `setTimeout(function(){var d=document.documentElement;if(!d.hasAttribute('data-hydrated'))d.className+=' motion-fallback'},3000)`,
+          }}
+        />
       </head>
       <body className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-950 dark:text-gray-50 dark:text-opacity-90`}>
         <div className='bg-[#fbe2e3] absolute top-[-6rem] right-[11rem] -z-10 h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#4b2728]'></div>

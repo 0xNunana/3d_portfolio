@@ -1,6 +1,6 @@
 'use client'
 
-import React ,{useState,createContext, useContext} from 'react'
+import React ,{useState,createContext, useContext, useEffect} from 'react'
 import { links } from '@/lib/data'
 export type scrollProp = typeof links[number]['name']
 
@@ -27,6 +27,9 @@ export const useActiveContext=()=>{
 
 const ActiveContextProvider = ({children}:{children:React.ReactNode}) => {
     const [activeNav,setActiveNav]=useState<scrollProp>('Home')
+
+    // Tells the failsafe script in layout.tsx that the app started, so it leaves animations alone.
+    useEffect(()=>{ document.documentElement.setAttribute('data-hydrated','') },[])
 
   return <ActiveContext.Provider value={{
     activeNav,setActiveNav

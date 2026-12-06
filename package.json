@@ -37,5 +37,10 @@
   },
   "devDependencies": {
     "@types/react-vertical-timeline-component": "^3.3.6"
-  }
+  },
+  "browserslist": [
+    "defaults",
+    "safari >= 12",
+    "ios_saf >= 12"
+  ]
 }
