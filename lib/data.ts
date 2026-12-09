@@ -155,6 +155,16 @@ export const educationData = [
 export const publicationsData = [
   {
     title:
+      "Quantisation Changes Verdicts and Locations Differently: Mask-Verified Explanations of Small Vision-Language Models for Industrial Anomaly Detection",
+    authors: ["P. Y. Kudaya"],
+    self: "P. Y. Kudaya",
+    venue: "Zenodo",
+    details: "release v1.0.0, paper, code and run outputs (not peer reviewed)",
+    date: "December 2026",
+    doi: "10.5281/zenodo.25007593",
+  },
+  {
+    title:
       "Comparative analysis of hatcheries contribution to poor development of day-old chicks based on biological and immunological performance",
     authors: ["P. P. Yeboah", "L. A. Konadu", "J. A. Hamidu", "E. A. Poku", "D. Wakpal", "P. Y. Kudaya", "A. Dey", "S. M. Siddiq"],
     self: "P. Y. Kudaya",
