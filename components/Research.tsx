@@ -221,7 +221,7 @@ const Research = () => {
               Quantisation Changes Verdicts and Locations Differently
             </h3>
             <p className="text-gray-500 dark:text-gray-400 font-medium">
-              Mask-verified explanations of small vision-language models for industrial anomaly detection · Nov to Dec 2026
+              Mask-verified explanations of small vision-language models for industrial anomaly detection
             </p>
           </header>
 
