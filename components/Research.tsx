@@ -216,19 +216,19 @@ const Research = () => {
       <motion.article className={cardClass} {...reveal}>
         <div className="p-6 sm:p-8 md:p-12 space-y-8">
           <header>
-            <StatusBadge status="ongoing">Independent research · Ongoing</StatusBadge>
+            <StatusBadge status="completed">Independent research · Released Dec 2026</StatusBadge>
             <h3 className="text-2xl sm:text-3xl font-bold font-montserrat mb-2">
-              Efficient and Explainable Vision-Language Models for Industrial Anomaly Detection
+              Quantisation Changes Verdicts and Locations Differently
             </h3>
             <p className="text-gray-500 dark:text-gray-400 font-medium">
-              Vision-language models · Quantization · Explanation faithfulness · MVTec AD · Since Nov 2026
+              Mask-verified explanations of small vision-language models for industrial anomaly detection · Nov to Dec 2026
             </p>
           </header>
 
           <div className="bg-white dark:bg-gray-800/80 rounded-xl p-6 border border-gray-100 dark:border-gray-700">
             <Block title="Research question">
               <p className="italic">
-                When a vision-language model describes a visual defect (&quot;crack, top-left, small&quot;), is that explanation supported by the image? And when the model is quantized to fit edge hardware, does it keep detecting defects while losing the ability to say where they are?
+                A vision-language model can say that a product image shows a defect and where it is. When the model is quantised to fit a 4 GB GPU, does it keep detecting defects but lose the ability to say where they are?
               </p>
             </Block>
           </div>
@@ -236,23 +236,30 @@ const Research = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <Block title="Approach">
               <ul className="list-disc pl-5 space-y-1">
-                <li>MVTec AD with fixed development and evaluation splits, pre-registered before evaluation.</li>
-                <li>Conventional anomaly detectors (PatchCore, WinCLIP) as reference baselines on the same images.</li>
-                <li>Explanations scored with deterministic rules against pixel-level defect masks, compared with chance baselines.</li>
-                <li>Paired, per-image statistics to compare precision settings (16-bit, INT8, 4-bit).</li>
+                <li>Three small VLMs (Qwen2.5-VL-3B, InternVL3.5-1B, Qwen3-VL-2B), zero-shot on MVTec AD and VisA, at 16-bit, bitsandbytes INT8 and NF4.</li>
+                <li>Every claimed location checked against pixel-level defect masks and chance baselines, with PatchCore and WinCLIP as reference detectors.</li>
+                <li>Fixed splits, analysis plans committed before the runs they govern, and paired per-image statistics.</li>
               </ul>
             </Block>
-            <Block title="Current status">
-              <p>
-                Literature review, data verification, baseline evaluations and perturbation and calibration controls are complete. The quantization comparison is being prepared.
-              </p>
+            <Block title="What I found">
+              <ul className="list-disc pl-5 space-y-1">
+                <li>The main hypothesis, that quantisation changes locations more than verdicts, was not supported on MVTec AD.</li>
+                <li>The two formats fail differently. INT8 mainly shifts verdicts towards &quot;normal&quot;. NF4 lowers Qwen3-VL-2B&apos;s pointing accuracy from 0.653 to 0.453.</li>
+                <li>On this GPU, quantisation saves memory but does not make inference faster.</li>
+              </ul>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                No findings have been published. Results will be shared once the main experiments are complete.
+                All three main models use Qwen-family language models, so the results may not hold for other families. The paper has not yet been peer reviewed.
               </p>
             </Block>
           </div>
 
-          <Tags items={['Industrial anomaly detection', 'Vision-language models', 'Quantization', 'Explanation faithfulness', 'Pixel-level localisation']} />
+          <div className="flex flex-wrap gap-4">
+            <ExtLink href="https://github.com/0xNunana/quantised-vlm-grounding/blob/main/paper/quantised-vlm-grounding.pdf" primary>Read the paper &rarr;</ExtLink>
+            <ExtLink href="https://github.com/0xNunana/quantised-vlm-grounding">Code and run outputs &rarr;</ExtLink>
+            <ExtLink href="https://doi.org/10.5281/zenodo.25007593">Zenodo archive (DOI) &rarr;</ExtLink>
+          </div>
+
+          <Tags items={['Industrial anomaly detection', 'Vision-language models', 'Quantization', 'Explanation faithfulness', 'Reproducible research']} />
         </div>
       </motion.article>
 

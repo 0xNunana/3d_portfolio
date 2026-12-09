@@ -15,12 +15,12 @@ const cards = [
     cta: 'Dissertation details',
   },
   {
-    kicker: 'Independent Research',
-    title: 'Explainable VLMs for Anomaly Detection',
-    text: 'Testing whether vision-language model explanations of industrial defects are supported by pixel-level evidence, and whether that survives quantization to 4-bit.',
-    tags: ['Vision-Language Models', 'MVTec AD', 'Quantization', 'Explainability'],
+    kicker: 'Independent Research · Released',
+    title: 'Quantised VLMs for Anomaly Detection',
+    text: 'Paper and code released: INT8 and NF4 quantisation change what small vision-language models say about industrial defects in different ways, checked against pixel-level masks.',
+    tags: ['Vision-Language Models', 'MVTec AD', 'VisA', 'Quantization'],
     href: '#research',
-    cta: 'Research direction',
+    cta: 'Findings and paper',
   },
   {
     kicker: 'Production Engineering',
@@ -37,7 +37,7 @@ const Currently = () => {
     <section className='mb-28 max-w-[68rem] w-full text-center sm:mb-40 scroll-mt-28' id='currently'>
       <SectionTitle>What I&apos;m working on</SectionTitle>
       <p className='text-gray-600 dark:text-white/80 mb-10 text-lg'>
-        Two research questions about efficient, trustworthy vision models, and one production AI product.
+        Two research projects on efficient, trustworthy vision models, one of them now released, and one production AI product.
       </p>
 
       <div className='grid grid-cols-1 md:grid-cols-3 gap-6 text-left'>
