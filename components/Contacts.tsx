@@ -10,6 +10,7 @@ import toast from 'react-hot-toast'
 import { BsGithub, BsLinkedin } from 'react-icons/bs'
 import { SiGooglescholar } from 'react-icons/si'
 import { siteConfig } from '@/lib/data'
+import { profile } from '@/lib/content'
 
 const Contacts = () => {
     const {ref}=NavViewer('Contact')
@@ -29,7 +30,7 @@ const Contacts = () => {
       <SectionTitle>Let&apos;s build something meaningful.</SectionTitle>
       
       <p className='text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed'>
-        I&apos;m open to PhD positions and research collaborations in computer vision, medical AI and efficient or trustworthy AI, as well as applied AI, machine learning and software engineering roles. Email is the fastest way to reach me.
+        {profile.availability}
       </p>
 
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 mb-10">

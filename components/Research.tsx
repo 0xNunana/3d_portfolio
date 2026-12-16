@@ -4,6 +4,8 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { NavViewer } from '@/lib/navView'
 import { publicationsData, siteConfig } from '@/lib/data'
+import { researchIntro, dissertation, dermamnist, vlmResearch, summerSchool } from '@/lib/content'
+import { inline } from '@/lib/inline'
 
 type Status = 'completed' | 'in-progress' | 'ongoing'
 
@@ -65,7 +67,7 @@ const Research = () => {
       <div className="text-center mb-16">
         <h2 className="text-4xl font-bold font-montserrat mb-4">Research</h2>
         <p className="text-gray-600 dark:text-white/80 text-lg max-w-3xl mx-auto">
-          My research asks what it costs to make computer vision models efficient and trustworthy enough to deploy, and how to measure that cost honestly: beyond aggregate accuracy, on real hardware, and for the cases that matter most.
+          {researchIntro}
         </p>
       </div>
 
@@ -73,30 +75,25 @@ const Research = () => {
       <motion.article className={cardClass} {...reveal}>
         <div className="p-6 sm:p-8 md:p-12 space-y-8">
           <header>
-            <StatusBadge status="in-progress">MSc Dissertation · In progress</StatusBadge>
+            <StatusBadge status="in-progress">{dissertation.status}</StatusBadge>
             <h3 className="text-2xl sm:text-3xl font-bold font-montserrat mb-2">
-              Hardware-Aware Optimization of Deep Learning Models for Real-Time Edge Computer Vision
+              {dissertation.title}
             </h3>
             <p className="text-gray-500 dark:text-gray-400 font-medium">
-              A Quantitative Study on Efficient AI Deployment, Model Compression, and Performance Trade-Offs · University of East London · 2026–2027
+              {dissertation.subtitle}
             </p>
           </header>
 
           <div className="bg-white dark:bg-gray-800/80 rounded-xl p-6 border border-gray-100 dark:border-gray-700">
             <Block title="Research question">
               <p className="italic">
-                When compact vision models are compressed for resource-constrained hardware, how much predictive performance is traded for gains in latency, memory and energy, and do aggregate metrics hide losses on minority classes that would change which configuration is worth deploying?
+                {dissertation.question}
               </p>
             </Block>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[
-              ['Accuracy', 'Aggregate and minority-class performance retained after compression.'],
-              ['Latency & throughput', 'Measured inference speed on the target device, not estimated from FLOPs.'],
-              ['Memory & size', 'Model footprint and runtime memory use.'],
-              ['Energy', 'Energy per inference where the hardware allows it to be measured.'],
-            ].map(([title, text]) => (
+            {dissertation.measures.map(([title, text]) => (
               <div key={title} className="bg-white dark:bg-gray-800/80 p-5 rounded-xl border border-gray-100 dark:border-gray-700">
                 <h4 className="font-bold text-gray-900 dark:text-white mb-1">{title}</h4>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">{text}</p>
@@ -104,13 +101,9 @@ const Research = () => {
             ))}
           </div>
 
-          <Block title="Study design">
+          <Block title={dissertation.designHeading}>
             <ul className="list-disc pl-5 space-y-1">
-              <li><strong>Models:</strong> MobileNetV3-Small and EfficientNet-B0; MobileViT-XXS as a conditional third model.</li>
-              <li><strong>Datasets:</strong> CIFAR-100 (32 px) and DermaMNIST-C (224 px), with a held-out ISIC 2018 test partition as a secondary evaluation.</li>
-              <li><strong>Compression:</strong> FP32, FP16 and INT8 post-training quantization; structured pruning as a secondary technique.</li>
-              <li><strong>Deployment stack:</strong> PyTorch reference, ONNX Runtime (CPU and CUDA) and TensorRT, on a laptop GPU and a Raspberry Pi 5.</li>
-              <li><strong>Analysis:</strong> multiple seeds per configuration, minority-class versus aggregate effects, and Pareto-efficiency analysis of accuracy against efficiency.</li>
+              {dissertation.design.map((item) => <li key={item}>{inline(item)}</li>)}
             </ul>
           </Block>
 
@@ -124,7 +117,7 @@ const Research = () => {
        (reference)    quantized       (secondary)
           └──────────────┼──────────────┘
                          ▼
-   Export ──► ONNX Runtime / TensorRT ──► Laptop GPU · Raspberry Pi 5
+   Export ──► ONNX Runtime / TensorRT ──► Laptop GPU · Raspberry Pi 5 (planned)
                          ▼
      Accuracy · Latency · Throughput · Memory · Size · Energy
                          ▼
@@ -134,7 +127,7 @@ const Research = () => {
 
           <div className="bg-purple-50 border-l-4 border-purple-500 p-4 dark:bg-purple-900/20 dark:border-purple-700 rounded-r-lg">
             <p className="text-purple-900 dark:text-purple-200 text-sm">
-              <strong>Current status:</strong> dissertation proposal graded 83% (formative assessment). The experimental pipeline has passed its feasibility checks (dataset verification, model export and equivalence tests, quantized engine builds, energy probes). Baseline experiments are under way. <strong>No results are reported yet.</strong>
+              {inline(dissertation.statusNote)}
             </p>
           </div>
         </div>
@@ -144,21 +137,21 @@ const Research = () => {
       <motion.article className={cardClass} {...reveal}>
         <div className="p-6 sm:p-8 md:p-12 space-y-8">
           <header>
-            <StatusBadge status="completed">Completed · Team research project</StatusBadge>
-            <h3 className="text-2xl sm:text-3xl font-bold font-montserrat mb-2">DermaMNIST: Trustworthy Computer Vision</h3>
+            <StatusBadge status="completed">{dermamnist.status}</StatusBadge>
+            <h3 className="text-2xl sm:text-3xl font-bold font-montserrat mb-2">{dermamnist.title}</h3>
             <p className="text-gray-500 dark:text-gray-400 font-medium">
-              Medical image classification · Model evaluation · OTH Regensburg Summer School 2026
+              {dermamnist.subtitle}
             </p>
           </header>
 
           <p className="text-lg leading-relaxed max-w-4xl">
-            A four-person project classifying dermatoscopic images into seven skin-lesion categories using the DermaMNIST dataset (MedMNIST). The focus was on how such a model should be evaluated when one class makes up about two thirds of the data, so that accuracy alone is misleading.
+            {dermamnist.summary}
           </p>
 
           <div className="bg-white dark:bg-gray-800/80 rounded-xl p-6 border border-gray-100 dark:border-gray-700">
             <Block title="Research question">
               <p className="italic">
-                How reliably does a deep-learning classifier perform on imbalanced medical images, and on data that differs from the distribution it was trained on?
+                {dermamnist.question}
               </p>
             </Block>
           </div>
@@ -166,15 +159,12 @@ const Research = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <Block title="Method">
               <ul className="list-disc pl-5 space-y-1">
-                <li>CNN classifier for 7 lesion classes (28 × 28 images).</li>
-                <li>Controlled experiments on learning rate, training duration, network depth and data augmentation.</li>
-                <li>Mean ± standard deviation over three random seeds.</li>
-                <li>Balanced accuracy, macro-F1, macro precision, one-vs-rest AUC, ROC/PR curves and confusion matrices.</li>
+                {dermamnist.method.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </Block>
             <Block title="My contribution">
               <p>
-                With the team, I contributed to model training, evaluation and experimentation. I personally built and deployed the web application: a FastAPI + PyTorch inference service and a Next.js frontend, containerised with Docker.
+                {dermamnist.contribution}
               </p>
             </Block>
           </div>
@@ -182,32 +172,29 @@ const Research = () => {
           <div className="bg-white dark:bg-gray-800/80 rounded-xl p-6 border border-gray-100 dark:border-gray-700">
             <Block title="Key finding">
               <p>
-                Validation <strong>balanced accuracy improved from 0.255 to 0.309</strong> (+5.4 percentage points) after error analysis showed the model was undertrained and training duration was increased.
+                {inline(dermamnist.keyFinding)}
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                Balanced accuracy is the mean of per-class recall. Unlike plain accuracy, it is not inflated by predicting the majority class, which is why both values are modest despite the much higher plain accuracy such models usually report.
+                {dermamnist.keyFindingNote}
               </p>
             </Block>
           </div>
 
           <Block title="Limitations">
             <ul className="list-disc pl-5 space-y-1">
-              <li>Low image resolution (28 × 28) limits the lesion features the model can learn.</li>
-              <li>Error analysis showed persistent majority-class bias.</li>
-              <li>Single public benchmark dataset; results are not evidence of real-world diagnostic performance.</li>
-              <li>The deployed app is an educational demonstration. <strong>It is not clinically validated and must not be used for diagnosis.</strong></li>
+              {dermamnist.limitations.map((item) => <li key={item}>{inline(item)}</li>)}
             </ul>
           </Block>
 
-          <Tags items={['Medical image classification', 'Class imbalance', 'Model evaluation', 'Out-of-distribution behaviour', 'Trustworthy AI', 'Deployment']} />
+          <Tags items={[...dermamnist.tags]} />
 
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Team: Sean Chye, Tan Xian Guang, Paul Yao Kudaya and Tan Zheng Liang, supervised by Tobias Rueckert (OTH Regensburg).
+            {dermamnist.team}
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <ExtLink href="https://dermafrontend-nine.vercel.app/" primary>Live demo &rarr;</ExtLink>
-            <ExtLink href="https://github.com/0xNunana/DermaMNIST">GitHub repository &rarr;</ExtLink>
+            <ExtLink href={dermamnist.demoUrl} primary>Live demo &rarr;</ExtLink>
+            <ExtLink href={dermamnist.repoUrl}>GitHub repository &rarr;</ExtLink>
           </div>
         </div>
       </motion.article>
@@ -216,19 +203,19 @@ const Research = () => {
       <motion.article className={cardClass} {...reveal}>
         <div className="p-6 sm:p-8 md:p-12 space-y-8">
           <header>
-            <StatusBadge status="completed">Independent research · Released Dec 2026</StatusBadge>
+            <StatusBadge status="completed">{vlmResearch.status}</StatusBadge>
             <h3 className="text-2xl sm:text-3xl font-bold font-montserrat mb-2">
-              Quantisation Changes Verdicts and Locations Differently
+              {vlmResearch.title}
             </h3>
             <p className="text-gray-500 dark:text-gray-400 font-medium">
-              Mask-verified explanations of small vision-language models for industrial anomaly detection
+              {vlmResearch.subtitle}
             </p>
           </header>
 
           <div className="bg-white dark:bg-gray-800/80 rounded-xl p-6 border border-gray-100 dark:border-gray-700">
             <Block title="Research question">
               <p className="italic">
-                A vision-language model can say that a product image shows a defect and where it is. When the model is quantised to fit a 4 GB GPU, does it keep detecting defects but lose the ability to say where they are?
+                {vlmResearch.question}
               </p>
             </Block>
           </div>
@@ -236,30 +223,26 @@ const Research = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <Block title="Approach">
               <ul className="list-disc pl-5 space-y-1">
-                <li>Three small VLMs (Qwen2.5-VL-3B, InternVL3.5-1B, Qwen3-VL-2B), zero-shot on MVTec AD and VisA, at 16-bit, bitsandbytes INT8 and NF4.</li>
-                <li>Every claimed location checked against pixel-level defect masks and chance baselines, with PatchCore and WinCLIP as reference detectors.</li>
-                <li>Fixed splits, analysis plans committed before the runs they govern, and paired per-image statistics.</li>
+                {vlmResearch.approach.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </Block>
             <Block title="What I found">
               <ul className="list-disc pl-5 space-y-1">
-                <li>The main hypothesis, that quantisation changes locations more than verdicts, was not supported on MVTec AD.</li>
-                <li>The two formats fail differently. INT8 mainly shifts verdicts towards &quot;normal&quot;. NF4 lowers Qwen3-VL-2B&apos;s pointing accuracy from 0.653 to 0.453.</li>
-                <li>On this GPU, quantisation saves memory but does not make inference faster.</li>
+                {vlmResearch.findings.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                All three main models use Qwen-family language models, so the results may not hold for other families. The paper has not yet been peer reviewed.
+                {vlmResearch.caveat}
               </p>
             </Block>
           </div>
 
           <div className="flex flex-wrap gap-4">
-            <ExtLink href="https://github.com/0xNunana/quantised-vlm-grounding/blob/main/paper/quantised-vlm-grounding.pdf" primary>Read the paper &rarr;</ExtLink>
-            <ExtLink href="https://github.com/0xNunana/quantised-vlm-grounding">Code and run outputs &rarr;</ExtLink>
-            <ExtLink href="https://doi.org/10.5281/zenodo.25007593">Zenodo archive (DOI) &rarr;</ExtLink>
+            <ExtLink href={vlmResearch.paperUrl} primary>Read the paper &rarr;</ExtLink>
+            <ExtLink href={vlmResearch.repoUrl}>Code and run outputs &rarr;</ExtLink>
+            <ExtLink href={`https://doi.org/${vlmResearch.doi}`}>Zenodo archive (DOI) &rarr;</ExtLink>
           </div>
 
-          <Tags items={['Industrial anomaly detection', 'Vision-language models', 'Quantization', 'Explanation faithfulness', 'Reproducible research']} />
+          <Tags items={[...vlmResearch.tags]} />
         </div>
       </motion.article>
 
@@ -270,15 +253,15 @@ const Research = () => {
       >
         <div className="flex flex-col sm:flex-row justify-between items-start gap-3 mb-4">
           <div>
-            <h3 className="text-2xl font-bold font-montserrat mb-1">International Summer School: Trustworthy AI</h3>
-            <p className="text-gray-600 dark:text-gray-400 font-medium">OTH Regensburg, Germany · 10–21 August 2026 · Completed</p>
+            <h3 className="text-2xl font-bold font-montserrat mb-1">{summerSchool.title}</h3>
+            <p className="text-gray-600 dark:text-gray-400 font-medium">{summerSchool.meta}</p>
           </div>
-          <span className="font-bold text-coral-red bg-coral-red/10 px-3 py-1 rounded-lg whitespace-nowrap">6 ECTS</span>
+          <span className="font-bold text-coral-red bg-coral-red/10 px-3 py-1 rounded-lg whitespace-nowrap">{summerSchool.credits}</span>
         </div>
 
-        <h4 className="font-bold text-gray-800 dark:text-gray-200 mb-3">Machine Learning Meets Blockchain</h4>
+        <h4 className="font-bold text-gray-800 dark:text-gray-200 mb-3">{summerSchool.theme}</h4>
         <p className="text-gray-700 dark:text-gray-300 max-w-3xl">
-          A two-week international programme on trustworthy AI, machine learning and blockchain. It shaped how I evaluate models: reporting metrics that hold up under class imbalance and distribution shift, and being explicit about what a model can and cannot support. The DermaMNIST project above was carried out there.
+          {summerSchool.text}
         </p>
       </motion.div>
 
@@ -318,9 +301,11 @@ const Research = () => {
               >
                 doi.org/{pub.doi}
               </a>
-              <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800 pt-4">
-                Based on my undergraduate research project in Agricultural Biotechnology (KNUST). It is outside computer science, but it is where I learned to design experiments, compare groups under controlled conditions and take work through peer review. I apply the same habits to machine learning research.
-              </p>
+              {pub.note && (
+                <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800 pt-4">
+                  {pub.note}
+                </p>
+              )}
             </li>
           ))}
         </ul>

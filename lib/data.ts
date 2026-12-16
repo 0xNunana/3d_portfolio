@@ -56,6 +56,9 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/paul-yao-kudaya",
   scholar: "https://scholar.google.com/citations?user=NoePg68AAAAJ",
   email: "kudayapaul@gmail.com",
+  // ORCID iD as a full URL (https://orcid.org/0000-0000-0000-0000) once registered. While null it is
+  // left out everywhere; when set it is added to the JSON-LD (sameAs + identifier) and the llms files.
+  orcid: null as string | null,
 } as const;
 
 // The CV is swapped with scripts/update-cv.sh, which keeps this file name and bumps CV_UPDATED.
@@ -152,6 +155,9 @@ export const educationData = [
   }
 ] as const;
 
+// Each entry is checked against its DOI record (Crossref / Zenodo API); keep it that way when adding one.
+// peerReviewed: false marks a preprint or self-archived release. doiRecord: what the DOI itself identifies.
+// datePublished: ISO date from the DOI record. note: shown under the entry on the site (null for none).
 export const publicationsData = [
   {
     title:
@@ -161,7 +167,21 @@ export const publicationsData = [
     venue: "Zenodo",
     details: "release v1.0.0, paper, code and run outputs (not peer reviewed)",
     date: "December 2026",
+    datePublished: "2026-12-09",
     doi: "10.5281/zenodo.25007593",
+    peerReviewed: false,
+    status: "Self-archived research release (paper, code and run outputs), not peer reviewed",
+    // The DOI is a Zenodo software record (v1.0.0, Apache-2.0) that contains the paper.
+    doiRecord: "software",
+    journal: null,
+    release: {
+      version: "1.0.0",
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      programmingLanguage: "Python",
+      repoUrl: "https://github.com/0xNunana/quantised-vlm-grounding",
+      paperUrl: "https://github.com/0xNunana/quantised-vlm-grounding/blob/main/paper/quantised-vlm-grounding.pdf",
+    },
+    note: null,
   },
   {
     title:
@@ -171,7 +191,21 @@ export const publicationsData = [
     venue: "Veterinary World",
     details: "12(11), 1849–1857",
     date: "November 2019",
+    datePublished: "2019-11-26",
     doi: "10.14202/vetworld.2019.1849-1857",
+    peerReviewed: true,
+    status: "Peer-reviewed journal article",
+    doiRecord: "article",
+    journal: {
+      name: "Veterinary World",
+      issn: ["0972-8988", "2231-0916"],
+      volume: "12",
+      issue: "11",
+      pageStart: "1849",
+      pageEnd: "1857",
+    },
+    release: null,
+    note: "Based on my undergraduate research project in Agricultural Biotechnology (KNUST). It is outside computer science, but it is where I learned to design experiments, compare groups under controlled conditions and take work through peer review. I apply the same habits to machine learning research.",
   },
 ] as const;
 
@@ -307,7 +341,7 @@ export const skillsData: Record<string, { name: string; level: SkillLevel }[]> =
     { name: "Explanation Grounding Evaluation", level: "research" },
     { name: "Imbalanced-data Evaluation", level: "research" },
     { name: "Structured Pruning", level: "learning" },
-    { name: "Edge Deployment (Raspberry Pi 5)", level: "learning" },
+    { name: "Edge Deployment (Raspberry Pi 5, planned)", level: "learning" },
   ],
   "Tools & Infrastructure": [
     { name: "Git & GitHub", level: "production" },

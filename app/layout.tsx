@@ -7,7 +7,8 @@ import Footer from "@/components/Footer";
 import Themer from "@/components/Themer";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/data";
+import { siteConfig, publicationsData } from "@/lib/data";
+import { profile } from "@/lib/content";
 const inter = Inter({ subsets: ["latin"] });
 
 const pageTitle = `${siteConfig.name} | Software Engineer · Applied AI & Computer Vision`;
@@ -37,7 +38,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  alternates: { canonical: '/' },
+  // The Markdown alternate is the same public content for language models (see lib/llms.ts).
+  alternates: { canonical: '/', types: { 'text/markdown': '/llms-full.txt' } },
   robots: {
     index: true,
     follow: true,
@@ -77,8 +79,76 @@ export const metadata: Metadata = {
 const personId = `${siteConfig.url}/#person`
 const websiteId = `${siteConfig.url}/#website`
 
-// One @graph so Google can tie the site, the profile page and the person together
-// (this is what feeds the knowledge panel for name searches).
+const doiUrl = (doi: string) => `https://doi.org/${doi}`
+const authorsOf = (pub: (typeof publicationsData)[number]) =>
+  pub.authors.map((a) => (a === pub.self ? { '@id': personId } : { '@type': 'Person', name: a }))
+const doiIdentifier = (doi: string) => ({ '@type': 'PropertyValue', propertyID: 'DOI', value: doi, url: doiUrl(doi) })
+
+// Publications, built from publicationsData (each entry verified against its DOI record).
+// A journal DOI identifies the article itself. The Zenodo DOI identifies a software release
+// (code, analysis plans, run outputs) that contains the paper, so it becomes a SoftwareSourceCode
+// node and the paper a ScholarlyArticle that is part of it, without claiming a DOI of its own.
+const publicationNodes = publicationsData.flatMap((pub): Record<string, unknown>[] => {
+  if (pub.journal) {
+    const j = pub.journal
+    return [
+      {
+        '@type': 'ScholarlyArticle',
+        '@id': doiUrl(pub.doi),
+        name: pub.title,
+        headline: pub.title,
+        author: authorsOf(pub),
+        datePublished: pub.datePublished,
+        url: doiUrl(pub.doi),
+        sameAs: doiUrl(pub.doi),
+        identifier: doiIdentifier(pub.doi),
+        creativeWorkStatus: 'Published (peer reviewed)',
+        pageStart: j.pageStart,
+        pageEnd: j.pageEnd,
+        isPartOf: {
+          '@type': 'PublicationIssue',
+          issueNumber: j.issue,
+          isPartOf: {
+            '@type': 'PublicationVolume',
+            volumeNumber: j.volume,
+            isPartOf: { '@type': 'Periodical', name: j.name, issn: [...j.issn] },
+          },
+        },
+      },
+    ]
+  }
+  const r = pub.release!
+  const releaseId = doiUrl(pub.doi)
+  return [
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': releaseId,
+      name: `${pub.title} (code, analysis plans and run outputs)`,
+      author: authorsOf(pub),
+      datePublished: pub.datePublished,
+      version: r.version,
+      license: r.license,
+      programmingLanguage: r.programmingLanguage,
+      codeRepository: r.repoUrl,
+      url: releaseId,
+      identifier: doiIdentifier(pub.doi),
+      publisher: { '@type': 'Organization', name: pub.venue },
+      hasPart: { '@id': `${siteConfig.url}/#paper-${pub.doi.split('.').pop()}` },
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      '@id': `${siteConfig.url}/#paper-${pub.doi.split('.').pop()}`,
+      name: pub.title,
+      headline: pub.title,
+      author: authorsOf(pub),
+      datePublished: pub.datePublished,
+      url: r.paperUrl,
+      creativeWorkStatus: 'Preprint (not peer reviewed)',
+      isPartOf: { '@id': releaseId },
+    },
+  ]
+})
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -93,11 +163,14 @@ const jsonLd = {
       url: siteConfig.url,
       image: `${siteConfig.url}/me.jpg`,
       jobTitle: siteConfig.title,
-      description: siteConfig.description,
+      description: profile.positioning,
       email: `mailto:${siteConfig.email}`,
       nationality: { '@type': 'Country', name: 'Ghana' },
-      // Add ORCID / X profile URLs here as they exist; each one links the identities in search.
-      sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.scholar],
+      // Each profile URL links the identities in search. ORCID is included only once siteConfig.orcid is set.
+      sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.scholar, ...(siteConfig.orcid ? [siteConfig.orcid] : [])],
+      ...(siteConfig.orcid
+        ? { identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: siteConfig.orcid.replace('https://orcid.org/', ''), url: siteConfig.orcid } }
+        : {}),
       worksFor: { '@type': 'Organization', name: 'BoxPower Inc.' },
       alumniOf: {
         '@type': 'CollegeOrUniversity',
@@ -116,6 +189,9 @@ const jsonLd = {
         'Model Quantization',
         'Trustworthy AI',
         'Multimodal Large Language Models',
+        'Vision-Language Models',
+        'Medical Image Classification',
+        'Edge AI',
       ],
     },
     {
@@ -138,6 +214,7 @@ const jsonLd = {
       about: { '@id': personId },
       inLanguage: 'en',
     },
+    ...publicationNodes,
   ],
 }
 

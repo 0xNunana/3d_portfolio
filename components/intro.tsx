@@ -8,6 +8,7 @@ import { HiDownload } from 'react-icons/hi'
 
 import { NavViewer } from '@/lib/navView'
 import { CV_PATH, CV_UPDATED } from '@/lib/data'
+import { profile } from '@/lib/content'
 
 
 const Intro = () => {
@@ -37,7 +38,7 @@ const Intro = () => {
           Paul Yao Kudaya
         </span>
         <span className='mt-2 block font-bold font-palanquin text-3xl !leading-[1.5] sm:text-5xl'>
-          Software Engineer & AI Researcher
+          {profile.headline}
         </span>
       </motion.h1>
 
@@ -46,7 +47,7 @@ const Intro = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
       >
-        Applied AI & Computer Vision · Efficient ML Systems
+        {profile.tagline}
       </motion.p>
 
       <motion.p className='mb-4 px-4 text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto'
@@ -54,7 +55,7 @@ const Intro = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        I build production software and research practical, efficient machine learning systems for real-world applications.
+        {profile.pitch}
       </motion.p>
 
       <motion.p className='mb-10 px-4 text-md text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed'
@@ -62,7 +63,7 @@ const Intro = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        Six-plus years shipping software, currently building multimodal-LLM document tools for an energy company. I&apos;m completing an MSc in Computer Science at the University of East London (expected 2027), where my dissertation measures what compressing vision models for edge hardware costs in accuracy, latency and energy. I take models from experiment to deployment: the DermaMNIST classifier my team trained is live as a web app I built.
+        {profile.summary}
       </motion.p>
 
       <motion.div

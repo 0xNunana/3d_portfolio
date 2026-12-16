@@ -4,6 +4,8 @@ import React from 'react'
 import SectionTitle from './SectionTitle'
 import { motion } from 'framer-motion'
 import { NavViewer } from '@/lib/navView'
+import { aboutParagraphs, researchInterests } from '@/lib/content'
+import { inline } from '@/lib/inline'
 
 const About = () => {
   const {ref} = NavViewer('About',0.55)
@@ -20,20 +22,9 @@ const About = () => {
       <SectionTitle>About me</SectionTitle>
       
       <div className='text-gray-700 dark:text-gray-300 space-y-4 mb-10 text-left font-palanquin'>
-        <p>
-          I&apos;m a software engineer with more than six years of experience, and my path into the field was not a straight line.
-        </p>
-        <p>
-          I studied Agricultural Biotechnology at KNUST (2014–2018). My undergraduate research project, a controlled comparison of hatchery practices and chick development, was published in <em>Veterinary World</em> in 2019. That was my first experience of designing experiments and taking work through peer review.
-        </p>
-        <p>
-          I moved into software through quality assurance, then spent several years as a frontend engineer building logistics, booking and mobile applications. Since 2024 I have worked at BoxPower, building AI-assisted document tools with multimodal LLMs alongside energy and microgrid software.
-        </p>
-        <p>
-          I&apos;m now completing an MSc in Computer Science at the University of East London (expected 2027, funded by UNICAF). My research is on efficient and trustworthy computer vision: what compressing models for edge hardware actually costs, and whether a model&apos;s outputs and explanations can be trusted. I want to continue this work at doctoral level.
-        </p>
+        {aboutParagraphs.map((text) => <p key={text}>{inline(text)}</p>)}
         <p className='pt-4 font-bold'>
-          Research interests: <span className='font-normal text-gray-500 dark:text-gray-400'>Medical computer vision · Efficient and hardware-aware deep learning · Model compression and quantization · Trustworthy and explainable AI · Robust evaluation</span>
+          Research interests: <span className='font-normal text-gray-500 dark:text-gray-400'>{researchInterests.join(' · ')}</span>
         </p>
       </div>
 
