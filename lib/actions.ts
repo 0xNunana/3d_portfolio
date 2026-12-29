@@ -1,65 +1,41 @@
 "use server";
-import React from "react";
 import { Resend } from "resend";
 
-
 const resend = new Resend(process.env.RESEND_API_KEY);
-const getErrorMessage = (error: unknown): string => {
-  let message: string;
+const SEND_FAILED = "Your message could not be sent. Please email me instead.";
 
-  if (error instanceof Error) {
-    message = error.message;
-  } else if (error && typeof error === "object" && "message" in error) {
-    message = String(error.message);
-  } else if (typeof error === "string") {
-    message = error;
-  } else {
-    message = "Something went wrong";
+type Result = { data?: string; error?: string };
+
+export const sendEmail = async (formData: FormData): Promise<Result> => {
+  const sender = formData.get("senderEmail");
+  const message = formData.get("senderMessage");
+
+  // Filled in only by automated senders: accept quietly and send nothing.
+  if (formData.get("website")) return {};
+
+  if (typeof message !== "string" || !message.trim() || message.length > 5000) {
+    return { error: "Please write a message of up to 5,000 characters" };
+  }
+  if (typeof sender !== "string" || sender.length > 500 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender)) {
+    return { error: "Please provide a valid email address" };
   }
 
-  return message;
-};
-
-export const sendEmail = async (formData: FormData) => {
-
-
-  const sender = formData.get('senderEmail')
-  const message = formData.get('senderMessage')
-
-
-  if (!message || typeof message !== 'string') {
-    return {
-      error: 'No message in field'
-    }
-  }
-  if (!sender || typeof sender !== 'string') {
-    return {
-      error: 'Please provide your email address'
-    }
-  }
   try {
     const { data, error } = await resend.emails.send({
       from: ` Portfolio <onboarding@resend.dev>`,
-      to: 'kudayapaul@gmail.com',
-      subject: 'Message from Portfolio Form',
+      to: "kudayapaul@gmail.com",
+      subject: "Message from Portfolio Form",
       replyTo: sender,
-      text: message
-      // react: React.createElement(ContactFormEmail, {
-      //     message: message,
-      //     senderEmail: sender,
-      //   }),
+      text: message,
     });
-
+    // Provider details go to the server log, not to the visitor.
     if (error) {
-      return { error: getErrorMessage(error) };
+      console.error("Contact form:", error.name);
+      return { error: SEND_FAILED };
     }
-
-    return {
-      data: data?.id,
-    };
-  } catch (error: unknown) {
-    return {
-      error: getErrorMessage(error),
-    };
+    return { data: data?.id };
+  } catch {
+    console.error("Contact form: request failed");
+    return { error: SEND_FAILED };
   }
 };

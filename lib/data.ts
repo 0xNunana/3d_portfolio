@@ -4,55 +4,28 @@ import { CgWorkAlt } from "react-icons/cg";
 import { FaReact } from "react-icons/fa";
 import { BsCodeSlash } from "react-icons/bs";
 
-// Images (Using existing ones as placeholders where appropriate, or we can use generic icons later if images are missing)
-import nike from "@/public/nike.png";
-import car from "@/public/car.png";
-import jumia from "@/public/jumia.png";
-import uber from '@/public/home.png';
-import xing from '@/public/xing.png'
-import DermaMnist from '@/public/dermamnist.png'
 import Beulah from '@/public/beulah.png'
 import Belskora from '@/public/belskora.png'
 import Sabi from '@/public/Sabi.png'
+// Root-relative hashes, so the menu also works from the case-study pages.
 export const links = [
-  {
-    name: "Home",
-    hash: "#home",
-  },
-  {
-    name: "Research",
-    hash: "#research",
-  },
-  {
-    name: "Engineering",
-    hash: "#engineering",
-  },
-  {
-    name: "Skills",
-    hash: "#skills",
-  },
-  {
-    name: "Experience",
-    hash: "#experience",
-  },
-  {
-    name: "About",
-    hash: "#about",
-  },
-  {
-    name: "Contact",
-    hash: "#contact",
-  },
+  { name: "Home", href: "/#home" },
+  { name: "Research", href: "/#research" },
+  { name: "Directions", href: "/#research-directions" },
+  { name: "Engineering", href: "/#engineering" },
+  { name: "Experience", href: "/#experience" },
+  { name: "About", href: "/#about" },
+  { name: "Contact", href: "/#contact" },
 ] as const;
 
 export const siteConfig = {
   name: "Paul Yao Kudaya",
-  title: "Software Engineer | Applied AI & Computer Vision | Efficient ML Systems",
+  title: "Computer Vision, Research Engineering & Trustworthy AI",
   url: "https://www.paulyaokudaya.com",
   // Kept under ~160 chars so Google shows it in full instead of truncating mid-sentence.
   description:
-    "Software engineer (6+ years) shipping multimodal-LLM products and researching efficient, trustworthy computer vision for edge devices. MSc CS, UEL.",
-  github: "https://github.com/0xnunana",
+    "Software engineer and independent AI researcher in computer vision, efficient machine learning and trustworthy AI. Research, publications and production work.",
+  github: "https://github.com/0xNunana",
   linkedin: "https://www.linkedin.com/in/paul-yao-kudaya",
   scholar: "https://scholar.google.com/citations?user=NoePg68AAAAJ",
   email: "kudayapaul@gmail.com",
@@ -64,20 +37,29 @@ export const siteConfig = {
 // The CV is swapped with scripts/update-cv.sh, which keeps this file name and bumps CV_UPDATED.
 // Short public address: /cv (app/cv/route.ts redirects here).
 export const CV_PATH = "/Paul_Yao_Kudaya-Academic-CV.pdf";
-export const CV_UPDATED = "2026-12-09";
+export const CV_UPDATED = "2026-12-29";
+// Research engineering CV. Source: cv/research-engineering.html, built with scripts/build-cv.sh research.
+// Short public address: /cv/research-engineering.
+export const RESEARCH_CV_PATH = "/Paul_Yao_Kudaya-Research-Engineering-CV.pdf";
+export const RESEARCH_CV_UPDATED = "2026-12-29";
+// Software engineering CV. Source: cv/software-engineering.html, built with scripts/build-cv.sh software.
+// Short public address: /cv/software-engineering.
+export const SOFTWARE_CV_PATH = "/Paul_Yao_Kudaya-Software-Engineer-CV.pdf";
+export const SOFTWARE_CV_UPDATED = "2026-12-29";
 
 export const experiencesData = [
   {
     title: "Software Engineer",
-    location: "BoxPower Inc. · Remote from Ghana",
+    location: "BoxPower Inc.",
     description:
       "Product engineering for an energy and microgrid company, combining AI capabilities with production web software.",
     highlights: [
-      "AI proposal generator (GPT-4o, Vercel AI SDK): the model calls tools that pull a design's financial, cost and hardware data, then returns a Zod-validated document plan that is rendered to Word through about 25 custom DOCX builders. A multimodal assist endpoint rewrites selected text from an instruction and a page screenshot.",
-      "Microgrid design and energy modelling: the front end for NREL REopt optimisation jobs, a PV production calculator tested against NREL PVWatts output, EV charging loads through NREL EnSite, and an NSRDB weather-data cache in AWS S3.",
-      "Document infrastructure: a build and release pipeline (Python, Rust patch series, WebAssembly, GitHub Actions) for five open-source in-browser editors, real-time collaborative Word editing over SignalR, and a Scope of Work and bid-form generator.",
-      "Product data and platform work: schema-driven tools with a React Flow schema canvas and a visual SQL query builder, plus Auth0 access control and Mixpanel analytics with KPI dashboards across several BoxPower apps.",
+      "AI proposal generation with tool calling, schema-validated output and multimodal editing.",
+      "Front ends for microgrid optimisation (NREL REopt) and energy modelling, including a PV calculator tested against PVWatts output.",
+      "Build and release pipeline for five open-source in-browser editors, and real-time collaborative document editing.",
+      "Schema-driven data tools, access control and product analytics.",
     ],
+    caseStudy: "/engineering/multimodal-ai-systems",
     icon: React.createElement(BsCodeSlash),
     date: "Jul 2024 – Present",
   },
@@ -90,6 +72,7 @@ export const experiencesData = [
       "Led the frontend redesign of Fichi, a booking platform for live-animal transportation.",
       "Led the migration of Tierpass, a live-animal identity suite, from native builds to React Native.",
     ],
+    caseStudy: null,
     icon: React.createElement(FaReact),
     date: "Jan 2023 – Jun 2024",
   },
@@ -99,6 +82,7 @@ export const experiencesData = [
     description:
       "Frontend development of a freight-forwarding application for live-animal logistics, including an analytics dashboard for user-behaviour metrics.",
     highlights: [],
+    caseStudy: null,
     icon: React.createElement(CgWorkAlt),
     date: "Sep 2019 – Dec 2022",
   },
@@ -108,6 +92,7 @@ export const experiencesData = [
     description:
       "Implemented an in-process quality-control system (product accuracy improved from 85% to 97%) and ran functional, regression and performance test plans.",
     highlights: [],
+    caseStudy: null,
     icon: React.createElement(CgWorkAlt),
     date: "Sep 2018 – Sep 2019",
   },
@@ -179,7 +164,7 @@ export const publicationsData = [
       license: "https://www.apache.org/licenses/LICENSE-2.0",
       programmingLanguage: "Python",
       repoUrl: "https://github.com/0xNunana/quantised-vlm-grounding",
-      paperUrl: "https://github.com/0xNunana/quantised-vlm-grounding/blob/main/paper/quantised-vlm-grounding.pdf",
+      paperUrl: "https://github.com/0xNunana/quantised-vlm-grounding/blob/v1.0.0/paper/quantised-vlm-grounding.pdf",
     },
     note: null,
   },
@@ -209,145 +194,87 @@ export const publicationsData = [
   },
 ] as const;
 
+// Client websites and applications, shown under "Selected Commercial Engineering".
 export const projectsData = [
   {
-    title: "DermaMNIST Classifier",
-    category: "AI / ML",
-    status: "Deployed · Research Project",
-    description: "Team research project on skin-lesion classification (OTH Regensburg). I took the trained model to a public web app: FastAPI + PyTorch inference service and a Next.js frontend, containerised with Docker.",
-    tags: ["PyTorch", "FastAPI", "Next.js", "Docker", "Computer Vision"],
-    imageUrl: DermaMnist,
-    githubUrl: 'https://github.com/0xNunana/DermaMNIST',
-    href: 'https://dermafrontend-nine.vercel.app/'
-  },
-  {
-    title: "Beulah Insure",
-    category: "Web",
-    status: "Completed",
-    description: "Marketing and client-facing website for an insurance brokerage.",
-    tags: ["TypeScript", "React", "Next.js"],
-    imageUrl: Beulah, // Placeholder
-    githubUrl: 'https://github.com/0xnunana/beulah',
-    href: 'https://www.beulahinsure.com/'
-  },
-  {
     title: "Sabi Coach",
-    category: "Web",
+    category: "Web application",
     status: "Completed",
-    description: "Production-oriented application involving coaching, communities and subscriptions.",
+    description: "Coaching platform with communities and subscriptions.",
     tags: ["TypeScript", "Next.js", "PostgreSQL", "Stripe"],
-    imageUrl: Sabi, // Placeholder
-    githubUrl: 'https://github.com/0xnunana/sabicoach',
+    imageUrl: Sabi,
     href: 'https://www.sabicoach.com/'
   },
   {
     title: "Belskóra Essentials",
-    category: "Web",
+    category: "Web application",
     status: "Completed",
-    description: "Application for skin-care brand with subscriptions and admin dashboard.",
-    tags: ["TypeScript", "Next.js", "PostgreSQL", "Tailwind", "Paystack"],
-    imageUrl: Belskora, // Placeholder
-    href: 'https://www.belskora.com',
-    githubUrl: 'https://github.com/0xnunana/belskora'
-  }
-
-  // {
-  //   title: "TeamCard",
-  //   category: "Web",
-  //   status: "Completed",
-  //   description: "Modern full-stack web application with advanced user features.",
-  //   tags: ["Next.js", "Tailwind", "Prisma"],
-  //   imageUrl: car, // Placeholder
-  //   href: 'https://github.com/0xnunana'
-  // },
-  // {
-  //   title: "Kidi",
-  //   category: "Mobile",
-  //   status: "Completed",
-  //   description: "Cross-platform mobile application for real-time interactions.",
-  //   tags: ["React Native", "Expo"],
-  //   imageUrl: xing, // Placeholder
-  //   href: 'https://github.com/0xnunana'
-  // },
-  // {
-  //   title: "StackUp",
-  //   category: "Web",
-  //   status: "Completed",
-  //   description: "Fintech-oriented application for tracking and managing assets.",
-  //   tags: ["React", "TypeScript", "Node.js"],
-  //   imageUrl: car, // Placeholder
-  //   href: 'https://github.com/0xnunana'
-  // },
-] as const;
-
-export const legacyProjectsData = [
-  {
-    title: "Nike Clone",
-    description: "Frontend clone of Nike",
-    tags: ["React", "TypeScript", "Next.js", "Tailwind"],
-    imageUrl: nike,
-    href: 'https://nike-seven-gamma.vercel.app/'
+    description: "Skin-care brand store with a product catalogue, cart and Paystack checkout.",
+    tags: ["TypeScript", "Next.js", "Tailwind", "Paystack"],
+    imageUrl: Belskora,
+    href: 'https://www.belskora.com'
   },
   {
-    title: "Jumia Clone",
-    description: "Frontend clone of Jumia homepage",
-    tags: ["React", "Next.js", "Tailwind", "TypeScript"],
-    imageUrl: jumia,
-    href: 'https://jumia-sand.vercel.app/'
+    title: "Beulah Insure",
+    category: "Website",
+    status: "Completed",
+    description: "Marketing and client-facing website for an insurance brokerage.",
+    tags: ["TypeScript", "React", "Next.js"],
+    imageUrl: Beulah,
+    href: 'https://www.beulahinsure.com/'
   },
-  {
-    title: "Uber Clone",
-    description: "Uber prototype",
-    tags: ["React Native", "Expo", "Tailwind", "Google Apis", "TypeScript"],
-    imageUrl: uber,
-    href: 'https://qr.expo.dev/eas-update?updateId=3348e070-d989-469a-8202-aaf0b707fa8f&appScheme=exp&host=u.expo.dev'
-  }
 ] as const;
 
 // level: "production" = used in shipped work; "research" = used in MSc / research projects; "learning" = currently developing.
 export type SkillLevel = "production" | "research" | "learning";
 
 export const skillsData: Record<string, { name: string; level: SkillLevel }[]> = {
-  "Software Engineering": [
-    { name: "TypeScript", level: "production" },
-    { name: "JavaScript", level: "production" },
-    { name: "React", level: "production" },
-    { name: "Next.js", level: "production" },
-    { name: "Node.js", level: "production" },
-    { name: "React Native", level: "production" },
-    { name: "Tailwind CSS", level: "production" },
-    { name: "PostgreSQL", level: "production" },
-    { name: "Prisma", level: "production" },
-    { name: "Supabase", level: "production" },
-    { name: "Python", level: "research" },
-    { name: "FastAPI", level: "research" },
-  ],
-  "Applied AI & Machine Learning": [
+  "Computer Vision & Multimodal AI": [
     { name: "Multimodal LLM integration", level: "production" },
-    { name: "Tool calling / AI workflows", level: "production" },
-    { name: "Vercel AI SDK", level: "production" },
-    { name: "PyTorch", level: "research" },
-    { name: "Computer Vision", level: "research" },
-    { name: "CNNs", level: "research" },
-    { name: "Model Evaluation", level: "research" },
-    { name: "Model Deployment", level: "research" },
-    { name: "scikit-learn", level: "research" },
+    { name: "Vision-language model evaluation", level: "research" },
+    { name: "Image classification (CNNs)", level: "research" },
+    { name: "Industrial anomaly detection", level: "research" },
+    { name: "Medical image benchmarks", level: "research" },
+    { name: "Explanation grounding", level: "research" },
   ],
-  "Efficient & Trustworthy AI": [
-    { name: "Post-training Quantization (INT8 / 4-bit)", level: "research" },
+  "Machine Learning & Model Optimisation": [
+    { name: "PyTorch", level: "research" },
+    { name: "scikit-learn", level: "research" },
+    { name: "Post-training quantisation (INT8, 4-bit)", level: "research" },
+    { name: "Mixed-precision inference", level: "research" },
     { name: "ONNX Runtime", level: "research" },
     { name: "TensorRT", level: "research" },
-    { name: "Latency & Energy Benchmarking", level: "research" },
-    { name: "Explanation Grounding Evaluation", level: "research" },
-    { name: "Imbalanced-data Evaluation", level: "research" },
-    { name: "Structured Pruning", level: "learning" },
-    { name: "Edge Deployment (Raspberry Pi 5, planned)", level: "learning" },
-  ],
-  "Tools & Infrastructure": [
-    { name: "Git & GitHub", level: "production" },
-    { name: "Vercel", level: "production" },
-    { name: "Docker", level: "production" },
-    { name: "Linux", level: "production" },
     { name: "CUDA", level: "research" },
+    { name: "Model export and equivalence checks", level: "research" },
+  ],
+  "Research Engineering & Statistical Evaluation": [
+    { name: "Python", level: "research" },
+    { name: "Paired experiments", level: "research" },
+    { name: "Statistical evaluation (McNemar, bootstrap CIs)", level: "research" },
+    { name: "Imbalanced-data evaluation", level: "research" },
+    { name: "Distribution-shift testing", level: "research" },
+    { name: "Reproducible pipelines", level: "research" },
+  ],
+  "Production AI & Software Engineering": [
+    { name: "Tool calling", level: "production" },
+    { name: "Schema validation (Zod)", level: "production" },
+    { name: "TypeScript", level: "production" },
+    { name: "React", level: "production" },
+    { name: "Next.js", level: "production" },
+    { name: "React Native", level: "production" },
+    { name: "Node.js", level: "production" },
+    { name: "Automated testing (Vitest, Playwright)", level: "production" },
+  ],
+  "Infrastructure & Deployment": [
+    { name: "PostgreSQL", level: "production" },
+    { name: "Docker", level: "production" },
+    { name: "GitHub Actions", level: "production" },
+    { name: "AWS S3", level: "production" },
+    { name: "Auth0 access control", level: "production" },
+    { name: "FastAPI model serving", level: "research" },
+  ],
+  "Developing Research Areas": [
+    { name: "Structured pruning", level: "learning" },
+    { name: "Raspberry Pi 5 deployment (planned)", level: "learning" },
   ],
 };

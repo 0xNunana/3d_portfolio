@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import SectionTitle from "./SectionTitle";
 import { experiencesData } from "@/lib/data";
 import Timeline from "@mui/lab/Timeline";
@@ -16,7 +17,7 @@ const Experience = () => {
   return (
     <section id="experience" className="scroll-mt-28 mb-28 sm:mb-40 max-w-[64rem] w-full" ref={ref}>
       <SectionTitle>Experience</SectionTitle>
-      <p className="text-center text-gray-500 mb-10">Six-plus years of production software, from quality assurance to AI-enabled products.</p>
+      <p className="text-center text-gray-600 dark:text-gray-400 mb-10">Six-plus years of professional software engineering, after a year in quality assurance.</p>
 
       {/* One-sided timeline: narrow date column on the left (sm+), cards take the remaining width. */}
       <Timeline
@@ -47,18 +48,18 @@ const Experience = () => {
             </TimelineOppositeContent>
             <TimelineSeparator>
               <TimelineConnector className="bg-gray-200 dark:bg-gray-700" sx={{ flexGrow: 0, height: 24 }} />
-              <div className='rounded-full border-2 border-coral-red bg-white text-coral-red text-xl h-10 w-10 flex justify-center items-center dark:bg-gray-900 z-10'>
+              <div className='rounded-full border-2 border-coral-red bg-white text-coral-ink dark:text-coral-red text-xl h-10 w-10 flex justify-center items-center dark:bg-gray-900 z-10'>
                 {exp.icon}
               </div>
               <TimelineConnector className="bg-gray-200 dark:bg-gray-700" />
             </TimelineSeparator>
             <TimelineContent sx={{ pr: 0, py: 1.5 }}>
               <div className="bg-gray-50 border border-gray-200 p-5 sm:p-6 rounded-xl text-left shadow-sm dark:bg-gray-800/50 dark:border-gray-700">
-                <p className="sm:hidden text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{exp.date}</p>
+                <p className="sm:hidden text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">{exp.date}</p>
                 <h3 className='text-xl font-montserrat font-bold dark:text-white'>
                   {exp.title}
                 </h3>
-                <h4 className='font-semibold text-coral-red mb-3'>{exp.location}</h4>
+                <h4 className='font-semibold text-coral-ink dark:text-coral-red mb-3'>{exp.location}</h4>
                 <p className='text-gray-600 dark:text-gray-300 text-sm leading-relaxed'>
                   {exp.description}
                 </p>
@@ -68,6 +69,11 @@ const Experience = () => {
                       <li key={h}>{h}</li>
                     ))}
                   </ul>
+                )}
+                {exp.caseStudy && (
+                  <Link href={exp.caseStudy} className='mt-4 inline-block text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline'>
+                    Read the case study &rarr;
+                  </Link>
                 )}
               </div>
             </TimelineContent>

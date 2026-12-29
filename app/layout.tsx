@@ -7,11 +7,10 @@ import Footer from "@/components/Footer";
 import Themer from "@/components/Themer";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
-import { siteConfig, publicationsData } from "@/lib/data";
-import { profile } from "@/lib/content";
+import { siteConfig } from "@/lib/data";
 const inter = Inter({ subsets: ["latin"] });
 
-const pageTitle = `${siteConfig.name} | Software Engineer · Applied AI & Computer Vision`;
+const pageTitle = `${siteConfig.name} | ${siteConfig.title}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -29,12 +28,13 @@ export const metadata: Metadata = {
     'Paul Yao Kudaya research',
     'Software Engineer Ghana',
     'Software Engineer',
-    'Applied AI Engineer',
-    'Computer Vision Researcher',
-    'Deep Learning',
-    'Efficient Machine Learning',
-    'Edge AI',
+    'Computer Vision',
+    'Research Engineering',
     'Trustworthy AI',
+    'Efficient Deep Learning',
+    'Model Quantisation',
+    'Vision-Language Models',
+    'Model Evaluation',
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -76,148 +76,6 @@ export const metadata: Metadata = {
   },
 }
 
-const personId = `${siteConfig.url}/#person`
-const websiteId = `${siteConfig.url}/#website`
-
-const doiUrl = (doi: string) => `https://doi.org/${doi}`
-const authorsOf = (pub: (typeof publicationsData)[number]) =>
-  pub.authors.map((a) => (a === pub.self ? { '@id': personId } : { '@type': 'Person', name: a }))
-const doiIdentifier = (doi: string) => ({ '@type': 'PropertyValue', propertyID: 'DOI', value: doi, url: doiUrl(doi) })
-
-// Publications, built from publicationsData (each entry verified against its DOI record).
-// A journal DOI identifies the article itself. The Zenodo DOI identifies a software release
-// (code, analysis plans, run outputs) that contains the paper, so it becomes a SoftwareSourceCode
-// node and the paper a ScholarlyArticle that is part of it, without claiming a DOI of its own.
-const publicationNodes = publicationsData.flatMap((pub): Record<string, unknown>[] => {
-  if (pub.journal) {
-    const j = pub.journal
-    return [
-      {
-        '@type': 'ScholarlyArticle',
-        '@id': doiUrl(pub.doi),
-        name: pub.title,
-        headline: pub.title,
-        author: authorsOf(pub),
-        datePublished: pub.datePublished,
-        url: doiUrl(pub.doi),
-        sameAs: doiUrl(pub.doi),
-        identifier: doiIdentifier(pub.doi),
-        creativeWorkStatus: 'Published (peer reviewed)',
-        pageStart: j.pageStart,
-        pageEnd: j.pageEnd,
-        isPartOf: {
-          '@type': 'PublicationIssue',
-          issueNumber: j.issue,
-          isPartOf: {
-            '@type': 'PublicationVolume',
-            volumeNumber: j.volume,
-            isPartOf: { '@type': 'Periodical', name: j.name, issn: [...j.issn] },
-          },
-        },
-      },
-    ]
-  }
-  const r = pub.release!
-  const releaseId = doiUrl(pub.doi)
-  return [
-    {
-      '@type': 'SoftwareSourceCode',
-      '@id': releaseId,
-      name: `${pub.title} (code, analysis plans and run outputs)`,
-      author: authorsOf(pub),
-      datePublished: pub.datePublished,
-      version: r.version,
-      license: r.license,
-      programmingLanguage: r.programmingLanguage,
-      codeRepository: r.repoUrl,
-      url: releaseId,
-      identifier: doiIdentifier(pub.doi),
-      publisher: { '@type': 'Organization', name: pub.venue },
-      hasPart: { '@id': `${siteConfig.url}/#paper-${pub.doi.split('.').pop()}` },
-    },
-    {
-      '@type': 'ScholarlyArticle',
-      '@id': `${siteConfig.url}/#paper-${pub.doi.split('.').pop()}`,
-      name: pub.title,
-      headline: pub.title,
-      author: authorsOf(pub),
-      datePublished: pub.datePublished,
-      url: r.paperUrl,
-      creativeWorkStatus: 'Preprint (not peer reviewed)',
-      isPartOf: { '@id': releaseId },
-    },
-  ]
-})
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': personId,
-      name: siteConfig.name,
-      givenName: 'Paul',
-      additionalName: 'Yao',
-      familyName: 'Kudaya',
-      alternateName: ['Paul Kudaya', 'Yao Kudaya', '0xNunana'],
-      url: siteConfig.url,
-      image: `${siteConfig.url}/me.jpg`,
-      jobTitle: siteConfig.title,
-      description: profile.positioning,
-      email: `mailto:${siteConfig.email}`,
-      nationality: { '@type': 'Country', name: 'Ghana' },
-      // Each profile URL links the identities in search. ORCID is included only once siteConfig.orcid is set.
-      sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.scholar, ...(siteConfig.orcid ? [siteConfig.orcid] : [])],
-      ...(siteConfig.orcid
-        ? { identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: siteConfig.orcid.replace('https://orcid.org/', ''), url: siteConfig.orcid } }
-        : {}),
-      worksFor: { '@type': 'Organization', name: 'BoxPower Inc.' },
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Kwame Nkrumah University of Science and Technology',
-      },
-      // MSc in progress, so a current affiliation rather than alumni.
-      affiliation: {
-        '@type': 'CollegeOrUniversity',
-        name: 'University of East London',
-      },
-      knowsAbout: [
-        'Software Engineering',
-        'Computer Vision',
-        'Deep Learning',
-        'Efficient Machine Learning',
-        'Model Quantization',
-        'Trustworthy AI',
-        'Multimodal Large Language Models',
-        'Vision-Language Models',
-        'Medical Image Classification',
-        'Edge AI',
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': websiteId,
-      url: siteConfig.url,
-      name: siteConfig.name,
-      alternateName: ['Paul Kudaya', 'paulyaokudaya.com'],
-      description: siteConfig.description,
-      inLanguage: 'en',
-      publisher: { '@id': personId },
-    },
-    {
-      '@type': 'ProfilePage',
-      '@id': `${siteConfig.url}/#profilepage`,
-      url: siteConfig.url,
-      name: pageTitle,
-      isPartOf: { '@id': websiteId },
-      mainEntity: { '@id': personId },
-      about: { '@id': personId },
-      inLanguage: 'en',
-    },
-    ...publicationNodes,
-  ],
-}
-
 export default function RootLayout({
   children,
 }: {
@@ -239,15 +97,15 @@ export default function RootLayout({
             __html: `setTimeout(function(){var d=document.documentElement;if(!d.hasAttribute('data-hydrated'))d.className+=' motion-fallback'},3000)`,
           }}
         />
+        {/* With JavaScript off, show the content that entrance animations would otherwise keep hidden. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-950 dark:text-gray-50 dark:text-opacity-90`}>
         <div className='bg-[#fbe2e3] absolute top-[-6rem] right-[11rem] -z-10 h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#4b2728]'></div>
         <div className='bg-[#dbd7fb] absolute top-[-1rem] left-[-35rem] -z-10 h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#2b274b]'></div>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <ActiveContextProvider>
           <Header />
           {children}

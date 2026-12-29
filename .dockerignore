@@ -1,1 +1,6 @@
-.env
+.env*
+.git
+.next
+.vercel
+.claude
+node_modules

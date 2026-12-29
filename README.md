@@ -1,6 +1,6 @@
 # paulyaokudaya.com
 
-Personal portfolio of Paul Yao Kudaya: a single-page Next.js (App Router) site, deployed on Vercel from `main`.
+Personal portfolio of Paul Yao Kudaya: a Next.js (App Router) site with a homepage, `/research` and one page per case study, deployed on Vercel from `main`.
 Canonical address: <https://www.paulyaokudaya.com>.
 
 ```bash
@@ -15,8 +15,11 @@ npm run build      # production build (also prerenders /llms.txt and /llms-full.
 | --- | --- |
 | Name, URL, profile links, email | `lib/data.ts` → `siteConfig` |
 | Experience, education, publications, projects, skills | `lib/data.ts` |
-| Intro text, About, research projects, availability | `lib/content.ts` |
+| Intro text, About, research directions, doctoral interests, availability | `lib/content.ts` |
+| Case studies: cards, detail pages, order, figure data | `lib/caseStudies.ts` (public: never add private or unconfirmed work, even behind a flag) |
 | CV PDF | `public/Paul_Yao_Kudaya-Academic-CV.pdf`, swapped with `scripts/update-cv.sh` (served at `/cv`) |
+| Research engineering CV | `cv/research-engineering.html`, rendered with `scripts/build-cv.sh research` (served at `/cv/research-engineering`) |
+| Software engineering CV | `cv/software-engineering.html`, rendered with `scripts/build-cv.sh software` (served at `/cv/software-engineering`) |
 
 Components only lay this content out. Edit the text in `lib/`, not in `components/`, and the homepage,
 the structured data and the AI-facing files all change together.
@@ -38,10 +41,10 @@ language models and AI agents a short, curated summary of a site with links to t
 
 ### How they are generated
 
-`lib/llms.ts` builds both files from `lib/data.ts` and `lib/content.ts`, the same sources the homepage
+`lib/llms.ts` builds both files from `lib/data.ts`, `lib/content.ts` and `lib/caseStudies.ts`, the same sources the homepage
 renders. `app/llms.txt/route.ts` and `app/llms-full.txt/route.ts` serve them with `dynamic = 'force-static'`,
 so Next.js writes them out as static files during `next build`. The output is deterministic: no clock
-dates, fixed ordering. The files only link to URLs the homepage itself shows.
+dates, fixed ordering. The files only link to URLs the site itself shows.
 
 Response headers:
 
@@ -56,7 +59,7 @@ Response headers:
 Change the content in `lib/data.ts` or `lib/content.ts`; both files follow on the next build. Two things
 are specific to the llms files:
 
-- the one-line research summaries used in llms.txt (the `short` fields in `lib/content.ts`); update them
+- the one-line research summaries used in llms.txt (the `short` fields in `lib/caseStudies.ts`); update them
   when a project's status changes;
 - link descriptions and section layout, which live in `lib/llms.ts`.
 
@@ -81,13 +84,15 @@ and the homepage JSON-LD, not with hard-coded copy, so it keeps working when the
   `https://www.paulyaokudaya.com`, as do all of the site's own links in the files.
 - **Structure:** one H1, a blockquote, H2 link-list sections in llms.txt, balanced Markdown.
 - **Duplicates:** headings within a section, list entries, and links within a section.
+- **Pages:** every page in the sitemap returns 200 with its own title, canonical URL and one H1; internal links and
+  section anchors resolve; the released research project is featured first.
 - **DOIs:** well-formed, and each one is both linked on the homepage and present in the JSON-LD.
 - **Internal anchors:** every `/#section` link exists on the homepage.
 - **Status:** each publication's "peer reviewed" or "not peer reviewed" label matches its JSON-LD status;
   caveats the homepage states ("in progress", "no results reported", "not peer reviewed",
   "not clinically validated", "planned") also appear in both files.
-- **Consistency with the site:** every external link and email appears on the homepage, and every figure
-  (decimals, percentages) appears in the homepage text, so no unsupported numbers.
+- **Consistency with the site:** every external link appears on the site, and every figure
+  (decimals, percentages) appears in the text of its pages, so no unsupported numbers.
 - **Private information:** no other email addresses, secrets or env-var names, local paths or addresses,
   TODO markers, or `undefined`/`null` artefacts.
 - **Determinism:** repeat fetches are byte-identical. Across builds, compare `.next/server/app/llms*.body`
@@ -105,11 +110,12 @@ Nothing extra: Vercel runs `next build`, and the two files are deployed with the
 llms.txt is a proposal, not a standard. No search engine uses it as a ranking signal, and there is no
 guarantee that any AI system fetches or trusts it. It helps tools that do look for it, such as agents and
 "chat with this site" integrations. Search visibility still comes from the crawlable page, `sitemap.xml`,
-`robots.txt`, metadata and the JSON-LD in `app/layout.tsx`, and from links to the site from elsewhere.
+`robots.txt`, metadata and the JSON-LD in `lib/jsonLd.ts`, and from links to the site from elsewhere.
 
 ## SEO and structured data
 
-- `app/layout.tsx`: metadata (canonical URL, Open Graph, Twitter) and a JSON-LD `@graph`:
+- `app/layout.tsx`: default metadata; `lib/caseStudyRoute.tsx`: metadata for the other pages.
+- `lib/jsonLd.ts`: the homepage JSON-LD `@graph` (case studies add their own `WebPage` and breadcrumbs):
   - `Person`, `WebSite` and `ProfilePage`, linked by `@id`;
   - each journal publication is a `ScholarlyArticle` with its DOI identifier, authors (the site owner linked
     to the `Person`), `datePublished`, pages, and `isPartOf` issue → volume → `Periodical` with ISSNs;

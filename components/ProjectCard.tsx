@@ -25,8 +25,7 @@ const ProjectCard = ({ title, description, tags, imageUrl, category, status }: P
   return (
     <motion.div ref={ref} className='mb-3 sm:mb-8 last:mb-0 group w-full flex justify-center'
       style={{
-        scale: scaleProgress,
-        opacity: scrollYProgress
+        scale: scaleProgress
       }}>
       <section
         className="bg-gray-100 max-w-[42rem] sm:w-[600px] my-3 border border-black/5 rounded-lg 
@@ -35,12 +34,12 @@ const ProjectCard = ({ title, description, tags, imageUrl, category, status }: P
 
         <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
           {status && (
-            <span className="text-[0.6rem] font-bold uppercase tracking-wider text-coral-red mb-2 block">
+            <span className="text-[0.6rem] font-bold uppercase tracking-wider text-coral-ink dark:text-coral-red mb-2 block">
               {status}
             </span>
           )}
           <h3 className="text-2xl font-semibold">{title}</h3>
-          {category && <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">{category}</span>}
+          {category && <span className="text-xs text-gray-600 dark:text-gray-400 mt-1">{category}</span>}
           <p className="mt-4 leading-relaxed text-gray-700 dark:text-white/70 text-sm">
             {description}
           </p>

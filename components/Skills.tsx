@@ -3,7 +3,6 @@
 import React from 'react'
 import SectionTitle from './SectionTitle'
 import { skillsData, type SkillLevel } from '@/lib/data'
-import { NavViewer } from '@/lib/navView'
 import { motion } from 'framer-motion'
 
 const fadeInVariant ={
@@ -23,7 +22,7 @@ const fadeInVariant ={
 const levelStyles: Record<SkillLevel, string> = {
   production: 'bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700',
   research: 'bg-white text-gray-700 border-gray-300 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600',
-  learning: 'bg-transparent text-gray-500 border-dashed border-gray-300 dark:text-gray-400 dark:border-gray-600',
+  learning: 'bg-transparent text-gray-600 border-dashed border-gray-300 dark:text-gray-400 dark:border-gray-600',
 }
 
 const legend: { level: SkillLevel; label: string }[] = [
@@ -33,11 +32,10 @@ const legend: { level: SkillLevel; label: string }[] = [
 ]
 
 const Skills = () => {
-    const {ref}=NavViewer('Skills',0.5)
     const categories = Object.keys(skillsData);
 
   return (
-   <section ref={ref} id='skills' className='mb-28 max-w-[64rem] w-full scroll-mt-28 text-center sm:mb-40'>
+   <section id='skills' className='mb-28 max-w-[64rem] w-full scroll-mt-28 text-center sm:mb-40'>
     <SectionTitle>Technical Skills</SectionTitle>
 
     <ul className='flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 text-sm text-gray-600 dark:text-gray-400' aria-label='Skill legend'>

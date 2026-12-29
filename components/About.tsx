@@ -24,7 +24,7 @@ const About = () => {
       <div className='text-gray-700 dark:text-gray-300 space-y-4 mb-10 text-left font-palanquin'>
         {aboutParagraphs.map((text) => <p key={text}>{inline(text)}</p>)}
         <p className='pt-4 font-bold'>
-          Research interests: <span className='font-normal text-gray-500 dark:text-gray-400'>{researchInterests.join(' · ')}</span>
+          Research interests: <span className='font-normal text-gray-600 dark:text-gray-400'>{researchInterests.join(' · ')}</span>
         </p>
       </div>
 
@@ -56,8 +56,8 @@ const About = () => {
               <div className='h-6 border-l-2 border-blue-300 dark:border-blue-700' aria-hidden='true'></div>
             </li>
           ))}
-          <li className='bg-coral-red text-white px-8 py-3 rounded-full shadow-md font-bold'>
-            Next: PhD research in efficient & trustworthy computer vision
+          <li className='bg-coral-ink text-white px-8 py-3 rounded-full shadow-md font-bold'>
+            Next: Research Engineering and Doctoral Research
           </li>
         </ol>
       </div>

@@ -8,24 +8,17 @@
 import {
   siteConfig,
   CV_PATH,
+  RESEARCH_CV_PATH,
+  SOFTWARE_CV_PATH,
   experiencesData,
   educationData,
   publicationsData,
   projectsData,
-  legacyProjectsData,
   skillsData,
   type SkillLevel,
 } from '@/lib/data'
-import {
-  profile,
-  aboutParagraphs,
-  researchInterests,
-  researchIntro,
-  dissertation,
-  dermamnist,
-  vlmResearch,
-  summerSchool,
-} from '@/lib/content'
+import { profile, aboutParagraphs, researchInterests, researchIntro, directions, directionsIntro, doctoral, training } from '@/lib/content'
+import { caseStudies, researchStudies, boxpower, dermamnist, fourState, proposedPipeline, vlmResearch, type CaseStudy } from '@/lib/caseStudies'
 
 const site = siteConfig.url
 const page = (hash: string) => `${site}/${hash}`
@@ -54,12 +47,16 @@ const header = () =>
     '',
     `${siteConfig.name}: ${profile.headline}. Focus: ${profile.tagline}.`,
     '',
-    profile.summary,
+    profile.pitch,
+    '',
+    profile.academicContext,
+    '',
+    profile.scope,
   ].join('\n')
 
 export function buildLlmsTxt(): string {
   const [vlmPub, vetPub] = [
-    publicationsData.find((p) => p.doi === vlmResearch.doi)!,
+    publicationsData.find((p) => p.release)!,
     publicationsData.find((p) => p.peerReviewed)!,
   ]
 
@@ -68,28 +65,21 @@ export function buildLlmsTxt(): string {
     '',
     `Research interests: ${researchInterests.join('; ')}.`,
     '',
-    profile.availability,
+    `${profile.availability} ${profile.timing}`,
     '',
-    'Status labels below are deliberate: "in progress" means no results are reported yet, and "not peer reviewed" marks a self-archived preprint.',
+    'Status labels below are deliberate: "in progress" work has no final results, "planned" work is not built, and "not peer reviewed" marks a self-archived research release.',
     '',
     '## Research',
     '',
-    item(
-      `MSc dissertation: ${dissertation.title}`,
-      page('#research'),
-      dissertation.short
-    ),
-    item(
-      `${vlmResearch.title}: ${vlmResearch.subtitle}`,
-      doiUrl(vlmResearch.doi),
-      vlmResearch.short
-    ),
-    item('Quantised VLM grounding: code, paper and run outputs', vlmResearch.repoUrl, 'Reproducible code, the paper PDF and raw run outputs for the study above.'),
-    item(
-      `${dermamnist.title} (team project)`,
-      dermamnist.repoUrl,
-      dermamnist.short
-    ),
+    ...researchStudies.map((c) => item(c.title, site + c.path, `${c.status}. ${c.short}`)),
+    item('Quantised VLM grounding: code, paper and run outputs', vlmResearch.links[1].url, 'Reproducible code, the paper PDF and raw run outputs for the first study above.'),
+    item('All research', `${site}/research`, 'All research projects and publications on one page.'),
+    '',
+    '## Research directions',
+    '',
+    item('Research Directions', page('#research-directions'), `${directions.map((d) => d.title).join('; ')}. Each separates existing work from topics still being explored.`),
+    item(doctoral.title, page('#doctoral-research'), `Looking for a funded PhD position. Fields: ${doctoral.fields.join('; ')}.`),
+    ...training.flatMap((e) => (e.url ? [item(`${e.name} (certificate)`, new URL(e.url, site).href, `${e.detail}.`)] : [])),
     '',
     '## Publications',
     '',
@@ -103,13 +93,14 @@ export function buildLlmsTxt(): string {
     '',
     '## Engineering work',
     '',
+    item(boxpower.title, site + boxpower.path, boxpower.short),
     item(
       'Professional experience',
       page('#experience'),
       experiencesData.map((e) => `${e.title}, ${e.location.split(' · ')[0]} (${e.date})`).join('; ') + '.'
     ),
-    item('DermaMNIST classifier web app', dermamnist.demoUrl, 'Live demo: FastAPI + PyTorch inference service with a Next.js frontend. Educational only, not clinically validated.'),
-    item('Selected engineering projects', page('#engineering'), `Shipped client products: ${projectsData.filter((p) => p.category === 'Web').map((p) => p.title).join(', ')}.`),
+    item('DermaMNIST classifier web app', dermamnist.links[0].url, 'Live demo: FastAPI + PyTorch inference service with a Next.js frontend. Educational only, not clinically validated.'),
+    item('Selected commercial engineering', page('#engineering'), `Client websites and applications: ${projectsData.map((p) => p.title).join(', ')}.`),
     item('Skills', page('#skills'), 'Skills grouped by evidence level: production, research or still learning.'),
     '',
     '## Education',
@@ -119,7 +110,9 @@ export function buildLlmsTxt(): string {
       page('#education'),
       educationData.map((e) => `${e.degree}, ${e.school} (${e.date})`).join('; ') + '.'
     ),
-    item('Academic CV (PDF)', `${site}/cv`, 'Current CV; this short address always points to the latest version.'),
+    item('Research engineering CV (PDF)', `${site}/cv/research-engineering`, 'Short address, always the latest version.'),
+    item('Software engineering CV (PDF)', `${site}/cv/software-engineering`, 'Short address, always the latest version.'),
+    item('Academic CV (PDF)', `${site}/cv`, 'Short address, always the latest version.'),
     '',
     '## Profiles and contact',
     '',
@@ -152,66 +145,76 @@ export function buildLlmsFullTxt(): string {
   p('')
   p(`**Research interests:** ${researchInterests.join(' · ')}`)
   p('')
-  p(`**Looking for:** ${profile.availability}`)
+  p(`**Looking for:** ${profile.availability} ${profile.timing}`)
 
-  h2('Research')
+  h2('Research Directions')
+  p(directionsIntro)
+  directions.forEach((d) => {
+    h3(d.title)
+    p(d.summary)
+    p('')
+    p(`${d.workHeading ?? 'Work so far'}:`)
+    p('')
+    p(bullets(d.work.map((w) => `${w.text} (${w.link}).`)))
+    p('')
+    p(`${d.interestsHeading ?? 'Also exploring'}: ${d.interests.join('; ')}.`)
+    if (d.note) out.push('', d.note)
+  })
+  h3(doctoral.title)
+  doctoral.paragraphs.forEach((t) => out.push(t, ''))
+  p(`Fields I am considering: ${doctoral.fields.join('; ')}.`)
+  h3('Related training')
+  p(bullets(training.map((e) => `${e.url ? `[${e.name}](${new URL(e.url, site).href})` : e.name}: ${e.detail}`)))
+
+  h2('Case studies')
   p(researchIntro)
-
-  h3(`${dissertation.title} (MSc dissertation, in progress)`)
-  p(`*${dissertation.subtitle}*`)
-  p('')
-  p(`**Research question:** ${dissertation.question}`)
-  h4('What is measured')
-  p(bullets(dissertation.measures.map(([k, v]) => `**${k}:** ${v}`)))
-  h4('Study design')
-  p(bullets(dissertation.design))
-  h4('Status')
-  p(dissertation.statusNote)
-
-  h3(`${vlmResearch.title} (independent research, released December 2026)`)
-  p(`*${vlmResearch.subtitle}*`)
-  p('')
-  p(`**Research question:** ${vlmResearch.question}`)
-  h4('Approach')
-  p(bullets(vlmResearch.approach))
-  h4('Findings')
-  p(bullets(vlmResearch.findings))
-  p('')
-  p(`**Caveats:** ${vlmResearch.caveat}`)
-  h4('Links')
-  p(
-    [
-      item('Paper (PDF)', vlmResearch.paperUrl),
-      item('Code and run outputs', vlmResearch.repoUrl),
-      item('Zenodo archive (DOI)', doiUrl(vlmResearch.doi)),
-    ].join('\n')
-  )
-
-  h3(`${dermamnist.title} (completed team research project)`)
-  p(`*${dermamnist.subtitle}*`)
-  p('')
-  p(dermamnist.summary)
-  p('')
-  p(`**Research question:** ${dermamnist.question}`)
-  h4('Method')
-  p(bullets(dermamnist.method))
-  h4('My contribution')
-  p(dermamnist.contribution)
-  h4('Key finding')
-  p(dermamnist.keyFinding)
-  p('')
-  p(dermamnist.keyFindingNote)
-  h4('Limitations')
-  p(bullets(dermamnist.limitations))
-  p('')
-  p(dermamnist.team)
-  h4('Links')
-  p([item('Live demo', dermamnist.demoUrl), item('GitHub repository', dermamnist.repoUrl)].join('\n'))
-
-  h3(`${summerSchool.title} – ${summerSchool.theme}`)
-  p(`*${summerSchool.meta} · ${summerSchool.credits}*`)
-  p('')
-  p(summerSchool.text)
+  const study = (c: CaseStudy) => {
+    h3(c.title)
+    p(`*${c.subtitle}*`)
+    p('')
+    p(bullets([`**Status:** ${c.status}`, `**Role:** ${c.role} (${c.collaboration})`, `**Dates:** ${c.dates}`, `**Page:** ${site}${c.path}`]))
+    p('')
+    p(`**Question:** ${c.question}`)
+    c.summary.forEach((t) => out.push('', t))
+    if (c.results) {
+      h4(c.results.heading)
+      p(bullets(c.results.items))
+      if (c.results.note) out.push('', c.results.note)
+      const t = c.results.table
+      if (t) {
+        const line = (cells: readonly string[]) => `| ${cells.join(' | ')} |`
+        out.push('', `${t.caption}:`, '', line(t.head), line(t.head.map(() => '---')), ...t.rows.map(line), '', t.note)
+      }
+    }
+    if (c.figure === 'four-state') {
+      out.push('', 'Defects that Qwen3-VL-2B located correctly at 16-bit, and what happens after quantisation (exploratory analysis):', '')
+      p(bullets(fourState.map((r) => `${r.dataset}, ${r.format} (n = ${r.total}): box still on the defect ${r.kept}, box moved off ${r.moved}, defect missed ${r.missed}`)))
+    }
+    h4(c.contributionsHeading ?? 'What I did')
+    p(bullets(c.contributions))
+    h4(c.methodHeading)
+    p(bullets(c.method))
+    if (c.figure === 'proposed-pipeline') {
+      out.push('', `Proposed stages, not implemented: ${proposedPipeline.map((x) => `${x.stage} (${x.text.toLowerCase()})`).join(' → ')}.`)
+    }
+    h4('Why it matters')
+    p(c.relevance)
+    h4('Limitations')
+    p(bullets(c.limitations))
+    if (c.next) {
+      h4(c.next.heading)
+      p(bullets(c.next.items))
+    }
+    if (c.reproducibility.length) {
+      h4(c.statusKind === 'released' ? 'Reproducibility' : 'Credits')
+      p(bullets(c.reproducibility))
+    }
+    if (c.links.length) {
+      h4('Links')
+      p(c.links.map((l) => item(l.label, l.url)).join('\n'))
+    }
+  }
+  caseStudies.forEach(study)
 
   h2('Publications and academic outputs')
   publicationsData.forEach((pub, i) => {
@@ -252,18 +255,17 @@ export function buildLlmsFullTxt(): string {
     p(bullets(skills.map((s) => `${s.name} (${s.level})`)))
   })
 
-  h2('Engineering projects')
+  h2('Selected commercial engineering')
   projectsData.forEach((proj) => {
-    // Only links the website itself shows; githubUrl is not rendered on the site (some repos are private).
     p(`- [${proj.title}](${proj.href}): ${proj.status}. ${proj.description} Stack: ${proj.tags.join(', ')}.`)
   })
-  h3('Earlier learning projects')
-  p(bullets(legacyProjectsData.map((proj) => `${proj.title}: ${proj.description} (${proj.tags.join(', ')})`)))
 
   h2('Profiles and contact')
   p(
     [
       item('Website', `${site}/`),
+      item('Research engineering CV (PDF)', `${site}/cv/research-engineering`, `latest version, also at ${site}${RESEARCH_CV_PATH}`),
+      item('Software engineering CV (PDF)', `${site}/cv/software-engineering`, `latest version, also at ${site}${SOFTWARE_CV_PATH}`),
       item('Academic CV (PDF)', `${site}/cv`, `latest version, also at ${site}${CV_PATH}`),
       item('GitHub', siteConfig.github),
       item('LinkedIn', siteConfig.linkedin),

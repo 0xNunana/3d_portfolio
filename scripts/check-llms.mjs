@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Validates /llms.txt and /llms-full.txt on a running site (local or production) against the live
-// homepage, robots.txt and the homepage JSON-LD. No dependencies.
+// pages in the sitemap, robots.txt and the homepage JSON-LD. No dependencies.
 //
 //   npm run build && npx next start -p 3100                     # terminal 1
 //   npm run check:llms -- http://localhost:3100                 # terminal 2
@@ -45,8 +45,15 @@ const VALID_DOI = /^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/
 // ---------------------------------------------------------------- fetch everything once
 const home = await get('/')
 const homeHtml = home.text
-const homeText = visibleText(homeHtml)
-const homeHrefs = new Set([...homeHtml.matchAll(/href="([^"]+)"/g)].map((m) => decode(m[1])))
+const hrefsOf = (html) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => decode(m[1]))
+// Every HTML page listed in the sitemap; "the site" below means all of them together.
+const sitemap = await get('/sitemap.xml')
+const pagePaths = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => new URL(m[1]).pathname).filter((p) => p !== '/' && !p.endsWith('.pdf'))
+const pages = await Promise.all(pagePaths.map(async (path) => ({ path, ...(await get(path)) })))
+const siteText = [homeHtml, ...pages.map((p) => p.text)].map(visibleText).join(' ')
+const homeHrefs = new Set(hrefsOf(homeHtml))
+const siteHrefs = new Set([homeHtml, ...pages.map((p) => p.text)].flatMap(hrefsOf))
 const homeIds = new Set([...homeHtml.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
 const ldMatch = homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
 const graph = ldMatch ? JSON.parse(ldMatch[1])['@graph'] || [] : []
@@ -87,6 +94,28 @@ for (const [path, { text }] of Object.entries(files)) {
   check(off.length === 0, `${path}: own links use ${CANONICAL}`, list(off))
   const insecure = mdLinks(text).filter((u) => !/^(https:\/\/|mailto:)/.test(u))
   check(insecure.length === 0, `${path}: all links absolute https or mailto`, list(insecure))
+}
+
+// ---------------------------------------------------------------- pages in the sitemap
+section('Pages')
+check(pages.length > 0, `sitemap: lists ${pages.length} pages besides the homepage`)
+for (const { path, res, text } of pages) {
+  check(res.status === 200, `${path}: HTTP 200`, `got ${res.status}`)
+  check(text.match(/<link rel="canonical" href="([^"]+)"/)?.[1] === CANONICAL + path, `${path}: canonical is its own URL`)
+  check(text.includes(`<meta property="og:url" content="${CANONICAL + path}"`) && text.includes('property="og:image"'), `${path}: og:url and og:image set`)
+  check((text.match(/<h1[\s>]/g) || []).length === 1, `${path}: exactly one h1`)
+}
+{
+  const titles = [homeHtml, ...pages.map((p) => p.text)].map((h) => h.match(/<title>([^<]*)/)?.[1])
+  check(new Set(titles).size === titles.length, 'every page has its own title', list(titles))
+  const internal = [...new Set([...siteHrefs].filter((h) => h.startsWith('/') && !h.startsWith('/_next')).map((h) => h.split('#')[0] || '/'))]
+  const broken = (await Promise.all(internal.map(async (h) => ((await fetch(base + h)).status < 400 ? null : h)))).filter(Boolean)
+  check(broken.length === 0, `${internal.length} internal links resolve`, list(broken))
+  const hashes = [...siteHrefs].filter((h) => /^\/?#./.test(h)).map((h) => h.split('#')[1])
+  check(hashes.every((h) => homeIds.has(h)), 'internal section links exist on the homepage', list(hashes.filter((h) => !homeIds.has(h))))
+  // Featured order: the released flagship comes first.
+  const order = [...homeHtml.matchAll(/href="(\/(?:research|engineering)\/[^"#]+)"/g)].map((m) => m[1])
+  check(order[0] === '/research/quantised-vlm', 'homepage: the released research project is featured first', order[0])
 }
 
 // ---------------------------------------------------------------- llms.txt structure (llmstxt.org)
@@ -187,25 +216,25 @@ for (const [path, { text }] of Object.entries(files)) {
 // Caveats the homepage states must survive into both files (no silent upgrade of status).
 const CAVEATS = [/in progress/i, /no results (are )?reported/i, /not (yet )?peer reviewed/i, /not clinically validated/i, /planned/i]
 for (const re of CAVEATS) {
-  if (!re.test(homeText)) continue
-  for (const [path, { text }] of Object.entries(files)) check(re.test(text), `${path}: keeps the homepage caveat ${re}`)
+  if (!re.test(siteText)) continue
+  for (const [path, { text }] of Object.entries(files)) check(re.test(text), `${path}: keeps the site caveat ${re}`)
 }
 
 // ---------------------------------------------------------------- consistency with the website
 section('Consistency with the visible website')
 for (const [path, { text }] of Object.entries(files)) {
   const external = mdLinks(text).filter((u) => u.startsWith('https://') && !u.startsWith(CANONICAL))
-  const notOnSite = external.filter((u) => !homeHrefs.has(u))
-  check(notOnSite.length === 0, `${path}: every external link also appears on the homepage`, list(notOnSite))
+  const notOnSite = external.filter((u) => !siteHrefs.has(u))
+  check(notOnSite.length === 0, `${path}: every external link also appears on the site`, list(notOnSite))
   const mail = mdLinks(text).filter((u) => u.startsWith('mailto:'))
   check(mail.every((u) => homeHrefs.has(u)), `${path}: mailto links match the homepage`, list(mail))
   // Every reported figure (decimals and percentages) must be one the homepage shows.
   const figures = [...new Set(text.replace(DOI_LINK, '').match(/\b\d+\.\d+\b|\b\d+(\.\d+)?%/g) || [])]
-  const unsupported = figures.filter((f) => !homeText.includes(f))
-  check(unsupported.length === 0, `${path}: ${figures.length} figures all appear on the homepage`, list(unsupported))
+  const unsupported = figures.filter((f) => !siteText.includes(f))
+  check(unsupported.length === 0, `${path}: ${figures.length} figures all appear on the site`, list(unsupported))
 }
 for (const n of graph.filter((x) => x['@type'] === 'ScholarlyArticle')) {
-  const inAll = homeText.includes(n.name) && Object.values(files).every(({ text }) => text.includes(n.name))
+  const inAll = visibleText(homeHtml).includes(n.name) && Object.values(files).every(({ text }) => text.includes(n.name))
   check(inAll, `"${n.name.slice(0, 50)}…": title identical on homepage, JSON-LD and both files`)
 }
 

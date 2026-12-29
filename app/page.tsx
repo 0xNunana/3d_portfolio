@@ -1,29 +1,28 @@
 import About from "@/components/About";
 import Contacts from "@/components/Contacts";
-import Experience from "@/components/Experience";
-import Footer from "@/components/Footer";
-
-import Projects from "@/components/Projects";
-import SectionDiv from "@/components/SectionDiv";
-import Skills from "@/components/Skills";
-import Intro from "@/components/intro";
-import Currently from "@/components/Currently";
-import Research from "@/components/Research";
 import Education from "@/components/Education";
-import Github from "@/components/Github";
+import Experience from "@/components/Experience";
+import FeaturedWork from "@/components/FeaturedWork";
+import Intro from "@/components/intro";
+import Projects from "@/components/Projects";
+import Publications from "@/components/Publications";
+import ResearchDirections from "@/components/ResearchDirections";
+import Skills from "@/components/Skills";
+import { homeJsonLd } from "@/lib/jsonLd";
 
 export default function Home() {
   return (
     <main className="flex flex-col items-center px-4">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
       <Intro />
-      <Currently />
-      <Research />
+      <FeaturedWork />
+      <ResearchDirections />
+      <Publications />
       <Projects />
       <Experience />
       <Education />
       <Skills />
       <About />
-      <Github />
       <Contacts />
     </main>
   );

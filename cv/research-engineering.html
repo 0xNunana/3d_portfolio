@@ -1,0 +1,71 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Paul Yao Kudaya, Research Engineering CV</title>
+<style>
+@page{size:A4;margin:1.4cm 1.7cm}
+body{font-family:Arial,'Liberation Sans',sans-serif;font-size:9.8pt;line-height:1.36;color:#222;margin:0}
+h1{font-size:19pt;color:#111827;margin:0}
+.tag{font-weight:bold;margin:3pt 0}.small{margin:1pt 0;color:#444}
+h2{font-size:11.5pt;color:#111827;border-bottom:1px solid #9ca3af;padding-bottom:2pt;margin:12pt 0 5pt}
+h3{font-size:9.8pt;margin:7pt 0 1pt}h2,h3{break-after:avoid}
+p{margin:0 0 3pt}ul{margin:2pt 0 4pt;padding-left:14pt}li{margin:0 0 2pt;break-inside:avoid}
+a{color:#1d4ed8;text-decoration:none}
+</style></head><body>
+<h1>Paul Yao Kudaya</h1>
+<p class="tag">Software Engineer &amp; Independent AI Researcher: computer vision, research engineering, trustworthy AI</p>
+<p class="small">Ghana | <a href="mailto:kudayapaul@gmail.com">kudayapaul@gmail.com</a> | <a href="https://www.paulyaokudaya.com">www.paulyaokudaya.com</a> | <a href="https://github.com/0xNunana">github.com/0xNunana</a> | <a href="https://www.linkedin.com/in/paul-yao-kudaya">linkedin.com/in/paul-yao-kudaya</a></p>
+
+<h2>Summary</h2>
+<p>Software engineer with 6+ years of professional experience and an independent researcher in computer vision, efficient machine learning and trustworthy AI. In research, I build reproducible evaluation pipelines in Python and PyTorch that test how models fail when they are compressed or meet new data. In production, I build features on multimodal LLMs at BoxPower. I am completing an MSc in Computer Science and developing towards technical AI safety and assurance. Open to remote work or relocation; I expect to be available full-time from June 2027.</p>
+
+<h2>Technical skills</h2>
+<p><b>Research, evaluation:</b> Python, PyTorch, scikit-learn, paired experiment design, McNemar and Wilcoxon tests, bootstrap confidence intervals, grounding metrics against pixel masks, failure analysis, reproducible pipelines</p>
+<p><b>Research, model optimisation and deployment:</b> post-training quantisation (INT8, 4-bit), mixed precision, ONNX Runtime, TensorRT, CUDA, model export and equivalence checks, FastAPI model serving</p>
+<p><b>Production, AI and software:</b> multimodal LLM integration (GPT-4o, Vercel AI SDK), tool calling, Zod-validated output, TypeScript, React, Next.js, Node.js, PostgreSQL, Auth0</p>
+<p><b>Production, testing and delivery:</b> Vitest, Playwright, golden-file tests, GitHub Actions, Docker, AWS S3</p>
+
+<h2>Research and evaluation</h2>
+<h3>Quantisation Changes Verdicts and Locations Differently | Independent research, sole author | Released December 2026</h3>
+<ul>
+<li>Evaluated three small vision-language models at every precision that fits (16-bit, INT8, NF4) on industrial defect images, checking every claimed location against pixel masks and chance baselines, and measuring peak GPU memory and speed on one 4 GB GPU.</li>
+<li>Reported that the pre-specified main hypothesis was not supported on MVTec AD; a planned follow-up on VisA supported it for one model under NF4 on conditional and relative measures, but not in absolute terms. INT8 mainly shifted the Qwen-VL models’ verdicts towards “normal”; NF4 lowered Qwen3-VL-2B’s pointing accuracy from 0.653 to 0.453 on MVTec AD images located at both precisions.</li>
+<li>Built the inference, parsing, scoring and statistics code. The released tables regenerate from saved outputs without a GPU.</li>
+<li>Paper, code and run outputs (not peer reviewed): <a href="https://doi.org/10.5281/zenodo.25007593">doi.org/10.5281/zenodo.25007593</a></li>
+</ul>
+<h3>Hardware-Aware Optimization of Deep Learning Models for Real-Time Edge Computer Vision | MSc dissertation, in progress</h3>
+<ul>
+<li>Trained three compact vision models over five seeds and built the export, quantisation and equivalence-check pipeline for ONNX Runtime and TensorRT.</li>
+<li>Pilot finding on validation data: full INT8 quantisation (MinMax calibration, the worst of three methods tried) reduced EfficientNet-B0 macro-F1 on DermaMNIST-C from 0.800 to 0.030. Diagnosed calibration and early-layer activation ranges as the causes; a rule combining FP32 early layers with entropy calibration is still being evaluated. Device latency benchmarks are planned.</li>
+<li>First test-set results for the full-precision models: on a held-out ISIC 2018 partition, minority-class recall fell by 13.5 to 20.5 percentage points, against 9.3 to 12.8 for accuracy.</li>
+</ul>
+<h3>DriveQuant: behavioural safety evaluation of quantised driving planners | Independent research, in progress</h3>
+<ul><li>Directing a paired, scene-level evaluation of whether compression changes planner behaviour in ways aggregate scores hide. The pipeline is built and has been run on development data. The confirmatory evaluation has not been run and no results are reported.</li></ul>
+<h3>DermaMNIST: Trustworthy Computer Vision | Four-person team, OTH Regensburg | August 2026</h3>
+<ul>
+<li>Contributed to training, evaluation and error analysis of a skin-lesion classifier on imbalanced data. Validation balanced accuracy rose from 0.255 to 0.310 (mean of three seeds; test 0.300).</li>
+<li>Built and deployed the educational web demo on my own (FastAPI, PyTorch, Next.js, Docker). Not clinically validated: <a href="https://dermafrontend-nine.vercel.app/">dermafrontend-nine.vercel.app</a></li>
+</ul>
+
+<h2>Professional experience</h2>
+<h3>Software Engineer | BoxPower Inc. | July 2024 to present</h3>
+<ul>
+<li>Built an AI proposal generator in which GPT-4o calls tools to retrieve a design’s financial, cost and hardware data, returns a Zod-validated document plan, and code renders it to Word through about 25 custom section builders.</li>
+<li>Built a scope-of-work and bid-form generator that uses no language model and compares returned bids with internal pricing.</li>
+<li>Delivered energy-modelling tools, including the front end for NREL REopt optimisation jobs and a PV calculator checked against NREL PVWatts output with golden-file tests.</li>
+<li>Designed a build and release pipeline (Python, Rust patch series, WebAssembly, GitHub Actions) for five open-source in-browser editors, and integrated a commercial editor for real-time collaborative Word editing.</li>
+<li>Added automated tests to recent work: Vitest unit tests, including a test-first refactor of an energy-load tool, and Playwright browser tests for the document editors.</li>
+<li>Built schema-driven data tools with a visual SQL query builder and a raw SQL editor limited to SELECT statements by an input check, plus Auth0 access control and product analytics.</li>
+</ul>
+<h3>Software Engineer (Frontend) | EnvisoLive, Accra, Ghana | January 2023 to June 2024</h3>
+<ul><li>Led the frontend redesign of the Fichi booking platform and the migration of Tierpass from native builds to React Native, in a three-developer team, using React, Next.js, PostgreSQL, Prisma and Docker.</li></ul>
+<h3>Software Engineer (Frontend) | Smatpet Logistics, Tver, Russia | September 2019 to December 2022</h3>
+<ul><li>Contributed to a freight-forwarding application and built an analytics dashboard for user-behaviour metrics.</li></ul>
+<h3>Quality Assurance Specialist | Blue Skies, Nsawam, Ghana | September 2018 to September 2019</h3>
+<ul><li>Implemented an in-process quality-control system; product accuracy improved from 85% to 97%.</li></ul>
+
+<h2>Education and training</h2>
+<p><b>MSc Computer Science</b>, University of East London. In progress; dissertation submission expected March 2027. Selected modules: Big Data Analytics 85%, Advanced Software Engineering 84%, AI and Machine Vision 82%.</p>
+<p><b>BSc Agricultural Biotechnology</b>, Kwame Nkrumah University of Science and Technology, 2014 to 2018.</p>
+<p><b>Training:</b> Future of AI, BlueDot Impact (December 2026); Trustworthy AI summer school, OTH Regensburg, 6 ECTS (August 2026); Introduction to Responsible AI, Global Center on AI Governance (2026).</p>
+
+<h2>Peer-reviewed publication</h2>
+<p>P. P. Yeboah, L. A. Konadu, J. A. Hamidu, E. A. Poku, D. Wakpal, <b>P. Y. Kudaya</b>, A. Dey, S. M. Siddiq. Comparative analysis of hatcheries contribution to poor development of day-old chicks based on biological and immunological performance. <i>Veterinary World</i>, 12(11), 1849–1857, 2019. <a href="https://doi.org/10.14202/vetworld.2019.1849-1857">doi.org/10.14202/vetworld.2019.1849-1857</a></p>
+</body></html>

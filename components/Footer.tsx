@@ -3,10 +3,11 @@ import { BsGithub, BsLinkedin } from 'react-icons/bs'
 import { MdEmail } from 'react-icons/md'
 import { SiGooglescholar } from 'react-icons/si'
 import { siteConfig } from '@/lib/data'
+import { profile } from '@/lib/content'
 
 const Footer = () => {
   return (
-    <footer className='mb-10 px-4 text-center text-gray-500'>
+    <footer className='mb-10 px-4 text-center text-gray-600 dark:text-gray-400'>
         <div className="flex justify-center gap-4 mb-4">
           <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
             <BsGithub size={20} />
@@ -15,7 +16,7 @@ const Footer = () => {
             <BsLinkedin size={20} />
           </a>
           <a href={siteConfig.scholar} target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" className="text-gray-400 hover:text-blue-600 transition">
-            <SiGooglescholar size={20} />
+            <SiGooglescholar size={20} title="" aria-hidden="true" role="presentation" />
           </a>
           <a href={`mailto:${siteConfig.email}`} aria-label="Email" className="text-gray-400 hover:text-coral-red transition">
             <MdEmail size={22} />
@@ -25,7 +26,7 @@ const Footer = () => {
           Paul Yao Kudaya &copy; {new Date().getFullYear()}
         </div>
         <p className='text-xs'>
-          Software Engineer &middot; Applied AI &amp; Computer Vision &middot; Efficient ML Systems
+          {profile.tagline}
         </p>
     </footer>
   )

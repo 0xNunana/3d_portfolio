@@ -19,6 +19,8 @@ module.exports = {
       colors: {
         'primary': "#ECEEFF",
         "coral-red": "#FF6452",
+        // Same hue, dark enough for text on light backgrounds (WCAG AA).
+        "coral-ink": "#C2321F",
         "slate-gray": "#6D6D6D",
         "pale-blue": "#F5F6FF",
         "white-400": "rgba(255, 255, 255, 0.80)"
